@@ -499,7 +499,7 @@ p {
 }
 
 .project-card .eyebrow {
-  color: rgba(246, 243, 236, 0.65);
+  color: rgba(246, 243, 236, 0.72);
 }
 
 .project-card h3 {
@@ -556,7 +556,7 @@ p {
 }
 
 .metric span {
-  color: rgba(246, 243, 236, 0.6);
+  color: rgba(246, 243, 236, 0.82);
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
