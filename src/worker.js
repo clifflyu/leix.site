@@ -1,6 +1,12 @@
 const CANONICAL_HOST = "leix.site";
 const HSTS = "max-age=31536000; includeSubDomains";
 
+// Baidu site verification file. Workers assets redirect *.html to the
+// extensionless path, which Baidu's verifier may not follow, so serve the
+// exact URL directly. Keep in sync with public/baidu_verify_codeva-KfzLWuDMIZ.html.
+const BAIDU_VERIFICATION_PATH = "/baidu_verify_codeva-KfzLWuDMIZ.html";
+const BAIDU_VERIFICATION_BODY = "7023d3b5bf473a212bb6bdecbfcaade7";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -13,6 +19,15 @@ export default {
         status: 301,
         headers: {
           Location: url.toString(),
+          "Strict-Transport-Security": HSTS,
+        },
+      });
+    }
+
+    if (url.pathname === BAIDU_VERIFICATION_PATH) {
+      return new Response(BAIDU_VERIFICATION_BODY, {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
           "Strict-Transport-Security": HSTS,
         },
       });
