@@ -1,56 +1,32 @@
-# Cloudflare 收尾清单
+# Cloudflare 状态与收尾
 
-站内代码已经改完，以下三件事需要在 Cloudflare 控制台完成，线上才会完全生效。
+## 已在仓库里完成（随 `wrangler.jsonc` 部署）
 
-## 1. 让 404 返回自定义页面
+- **404**：`assets.not_found_handling: "404-page"`，未知路径返回 `dist/404.html`。
+- **www 301**：`src/worker.js` 把 `www.leix.site` 301 到 `leix.site`，保留路径和查询参数。
+- **HSTS**：Worker 给所有响应加 `Strict-Transport-Security: max-age=31536000; includeSubDomains`。
+- **sitemap**：`sitemap-index.xml` → `sitemap-0.xml`，robots 已指向索引。
 
-Astro 会构建出 `dist/404.html`，但 Worker 的静态资源默认不读取它，所以现在访问不存在的路径会得到 **0 字节的空 404**。
+> www 的 301 依赖 `www.leix.site` 已绑定为这个 Worker 的 Custom Domain。如果没有绑定，先在 Worker → Settings → Domains & Routes 里添加。
 
-如果这个 Worker 由仓库里的 `wrangler` 配置部署，在仓库根目录新增 `wrangler.jsonc`：
+## 仍建议在 Dashboard 完成
 
-```jsonc
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "leix-site",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
-}
-```
+1. **Always Use HTTPS**：SSL/TLS → Edge Certificates 开启。Worker 只处理 HTTPS 请求的响应头，裸 HTTP 入口最好交给 Cloudflare 统一跳转。
+2. **SSL/TLS 模式**：确认是 **Full (strict)**。
+3. **Google Search Console**：提交 `https://leix.site/sitemap-index.xml`，删除旧的 `/sitemap.xml` 记录。
+4. **百度搜索资源平台**：验证文件已在 `public/baidu_verify_codeva-KfzLWuDMIZ.html`，线上地址可直接访问。
 
-把 `name` 换成 Cloudflare 里实际的 Worker 名称（不要填错，否则会部署出一个新的 Worker）。如果部署是在 Dashboard 的 Workers Builds 里配置的，确认构建命令是 `npm run build`、部署命令是 `npx wrangler deploy`，并让部署命令读取上面这份配置。
-
-验证：
+## 验证命令
 
 ```bash
-curl -I https://leix.site/does-not-exist/
-# 期望：HTTP/2 404，响应体是站点自己的 404 页面
+# HSTS
+curl -sSI https://leix.site/ | grep -i strict-transport-security
+
+# www 301
+curl -sSI "https://www.leix.site/writing/?from=test"
+# 期望：301，Location: https://leix.site/writing/?from=test
+
+# 自定义 404
+curl -sS -o /dev/null -w "%{http_code} %{content_type}\n" https://leix.site/does-not-exist/
+# 期望：404 text/html
 ```
-
-## 2. 绑定 www 并 301 到根域
-
-1. Worker → Settings → Domains & Routes → Add → Custom Domain，添加 `www.leix.site`。
-2. Rules → Redirect Rules → 新建规则：
-   - 表达式：`(http.host eq "www.leix.site")`
-   - 目标：`concat("https://leix.site", http.request.uri.path)`
-   - 状态码：`301`，勾选保留查询字符串。
-
-验证：
-
-```bash
-curl -I https://www.leix.site/writing/
-# 期望：301，Location 为 https://leix.site/writing/
-```
-
-## 3. 边缘安全与 HTTPS
-
-- SSL/TLS → Edge Certificates：开启 **Always Use HTTPS** 和 **HSTS**。
-- 确认 SSL/TLS 加密模式为 **Full (strict)**。
-
-## 4. 收尾
-
-- Google Search Console 提交 `https://leix.site/sitemap-index.xml`，旧的手写 `/sitemap.xml` 已移除。
-- 如果之前提交过 `https://leix.site/sitemap.xml`，在 GSC 里删除那条旧 sitemap。
-- 在 GSC 对新页面请求一次收录。
