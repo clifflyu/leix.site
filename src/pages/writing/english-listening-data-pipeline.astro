@@ -4,22 +4,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 const title = "把英语听力做成一条数据管道";
 const description = "从音频、Whisper、说话人分离到逐句中英对照页面：国藩英语背后的转写系统是怎么搭起来的。";
 const date = "2026-12-06";
-const href = "https://leix.site/writing/english-listening-data-pipeline/";
 ---
 
-<BaseLayout title={title} description={description} article>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: title,
-    description,
-    datePublished: date,
-    dateModified: date,
-    inLanguage: "zh-CN",
-    author: { "@type": "Person", name: "Leix", url: "https://leix.site/" },
-    mainEntityOfPage: href
-  })} />
-
+<BaseLayout title={title} description={description} article date={date} category="构建日志">
   <article>
     <header class="wrap article-header">
       <p class="eyebrow">构建日志 / 数据管线</p>

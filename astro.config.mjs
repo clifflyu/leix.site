@@ -1,4 +1,6 @@
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import { posts } from "./src/data/posts.js";
 
 export default defineConfig({
   site: "https://leix.site",
@@ -7,4 +9,14 @@ export default defineConfig({
   build: {
     format: "directory",
   },
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        const post = posts.find((entry) => entry.href === path);
+        if (post) item.lastmod = post.date;
+        return item;
+      },
+    }),
+  ],
 });

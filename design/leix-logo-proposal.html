@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeiX 标识提案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+  /* Type-specimen sheet: hairline rules, oversized wordmark, small mono annotations */
+  :root {
+    --bg: #f1f2ee;
+    --surface: #fbfbf8;
+    --ink: #151b17;
+    --muted: #5d685f;
+    --faint: #778178;
+    --line: rgba(21, 27, 23, 0.13);
+    --line-strong: rgba(21, 27, 23, 0.28);
+    --green: #234d3d;
+    --rust: #b45635;
+    --paper: #f3efe4;
+    --night: #111813;
+    --cream: #f3efe4;
+    --gold: #d0ae72;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d110e;
+      --surface: #141a15;
+      --ink: #e8e3d6;
+      --muted: #a3aea5;
+      --faint: #7f8a81;
+      --line: rgba(232, 227, 214, 0.14);
+      --line-strong: rgba(232, 227, 214, 0.28);
+      --green: #94c9ad;
+      --rust: #e08a62;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d110e;
+    --surface: #141a15;
+    --ink: #e8e3d6;
+    --muted: #a3aea5;
+    --faint: #7f8a81;
+    --line: rgba(232, 227, 214, 0.14);
+    --line-strong: rgba(232, 227, 214, 0.28);
+    --green: #94c9ad;
+    --rust: #e08a62;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-block: 0 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet { max-width: 1060px; margin: 0 auto; padding-block: 34px 76px; }
+  h1, h2, h3, p, ul, figure { margin: 0; }
+  a { color: inherit; }
+  .mono {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .rule { height: 1px; background: var(--line); border: 0; }
+
+  /* page header */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; }
+  .top-left svg { width: 26px; height: 26px; display: block; }
+  .top-left span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; }
+  .top-right { color: var(--faint); }
+
+  /* intro */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+    gap: 48px;
+    align-items: end;
+    padding: clamp(34px, 6vw, 64px) 0 clamp(30px, 5vw, 52px);
+  }
+  .intro h1 {
+    font-family: var(--display);
+    font-size: clamp(36px, 5.4vw, 60px);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .intro h1 em { font-style: normal; color: var(--green); }
+  .intro p {
+    max-width: 620px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 16.5px;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+  .intro-meta { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+  .intro-meta div { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--muted); }
+  .intro-meta dt, .intro-meta dd { margin: 0; }
+  .intro-meta dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+
+  /* specimen panels */
+  .panel { position: relative; }
+  .panel-paper {
+    background: var(--paper);
+    color: #17211b;
+    --brand-dot: #b45635;
+    border: 1px solid var(--line);
+    padding: clamp(26px, 5vw, 52px);
+    padding-bottom: clamp(22px, 4vw, 40px);
+  }
+  .panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: clamp(40px, 8vw, 92px);
+  }
+  .panel-paper .mono { color: #77816f; }
+  .wordmark-main {
+    display: block;
+    width: min(100%, 600px);
+    height: auto;
+    color: #17211b;
+  }
+  .baseline {
+    margin-top: 0;
+    border-top: 1px solid rgba(23, 33, 27, 0.18);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    color: #626d60;
+  }
+  .baseline .mono { color: #8b948b; }
+  .panel-caption {
+    margin-top: clamp(22px, 4vw, 40px);
+    max-width: 660px;
+    color: #4f5a4e;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .panel-caption strong { color: #17211b; font-weight: 500; }
+
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .panel-dark {
+    background: var(--night);
+    color: var(--cream);
+    --brand-dot: var(--gold);
+    padding: clamp(26px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 260px;
+  }
+  .panel-dark .mono { color: #8f9a90; }
+  .panel-dark .inverse { display: block; width: min(100%, 400px); height: auto; color: var(--cream); }
+  .panel-dark p { color: #b7c0b6; font-size: 13px; line-height: 1.7; max-width: 340px; }
+  .panel-forest {
+    background: var(--green);
+    color: var(--cream);
+    padding: clamp(26px, 4vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 260px;
+  }
+  .panel-forest .mono { color: #b7cdbf; }
+  .icon-xl { width: 104px; height: 104px; display: block; flex: none; }
+  .panel-forest div { min-width: 0; }
+
+  /* sections */
+  section { margin-top: clamp(48px, 8vw, 84px); }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+    margin-bottom: 22px;
+  }
+  .section-head h2 {
+    font-family: var(--display);
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .section-head .mono { text-align: right; flex: none; }
+
+  /* header scale mock */
+  .mockcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: clamp(18px, 3vw, 30px) clamp(18px, 3.4vw, 36px);
+    display: grid;
+    gap: 18px;
+  }
+  .mock {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .mock:last-child { border-bottom: 0; }
+  .mock .wm-header { width: 74px; height: auto; display: block; flex: none; }
+  .mock nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 20px);
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .mock nav .sub { color: var(--green); font-weight: 600; }
+  .mock-dark { background: var(--night); margin: 0 calc(-1 * clamp(18px, 3.4vw, 36px)); padding-inline: clamp(18px, 3.4vw, 36px); border-bottom: 0; color: var(--cream); --brand-dot: var(--gold); }
+  .mock-dark nav { color: #a9b4aa; }
+  .mock-dark nav .sub { color: #b7d9c3; }
+  .mock-dark .wm-header { color: var(--cream); }
+
+  /* icons */
+  .icons-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 18px;
+  }
+  .icons-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: space-between;
+  }
+  .icon-row { display: flex; align-items: flex-end; gap: clamp(22px, 4vw, 40px); }
+  .icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .icon-item svg { display: block; }
+  .icon-item .mono { font-size: 9.5px; letter-spacing: 0.1em; }
+  .tabmock {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px 10px 0 0;
+    padding: 8px 10px 0;
+    width: min(100%, 330px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border-radius: 7px 7px 0 0;
+    padding: 7px 12px;
+    font-size: 11px;
+    color: #4e594f;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .tab svg { width: 14px; height: 14px; flex: none; }
+  .tab span { overflow: hidden; text-overflow: ellipsis; }
+  .tabmock .bar { height: 18px; border-top: 1px solid rgba(23, 33, 27, 0.08); margin: 0 -10px; background: var(--surface); }
+  .note-card {
+    background: var(--paper);
+    color: #17211b;
+    border: 1px solid var(--line);
+    padding: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: space-between;
+  }
+  .note-card .mono { color: #77816f; }
+  .note-card h3 { font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .note-card p { font-size: 13.5px; line-height: 1.8; color: #4f5a4e; }
+  .rare { display: flex; gap: 8px; align-items: center; }
+  .swatch { width: 22px; height: 22px; border: 1px solid rgba(23, 33, 27, 0.18); border-radius: 50%; flex: none; }
+
+  /* alternate */
+  .alt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .alt { --brand-dot: var(--rust); }
+  .alt svg { display: block; width: min(100%, 380px); height: auto; color: var(--ink); }
+  .alt p { font-size: 13.5px; line-height: 1.8; color: var(--muted); }
+  .alt h3 { font-family: var(--display); font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+
+  /* build notes */
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+  .note { padding: 18px 0 22px; border-top: 1px solid var(--line); }
+  .note:first-child { border-top: 0; padding-top: 0; }
+  .note h3 { font-family: var(--display); font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .note p { font-size: 13.5px; line-height: 1.8; color: var(--muted); }
+  .callout {
+    margin-top: 40px;
+    border-left: 2px solid var(--rust);
+    padding: 6px 0 6px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+    max-width: 760px;
+  }
+  .callout strong { color: var(--ink); font-weight: 500; }
+
+  /* footer */
+  footer { margin-top: clamp(48px, 8vw, 84px); border-top: 1px solid var(--line-strong); padding-top: 18px; }
+  .files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; margin-top: 12px; }
+  .files code { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.01em; }
+  .colophon { display: flex; justify-content: space-between; gap: 20px; margin-top: 28px; color: var(--faint); }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; gap: 26px; }
+    .intro-meta { max-width: 420px; }
+    .duo { grid-template-columns: 1fr; }
+    .icons-layout { grid-template-columns: 1fr; }
+    .alt { grid-template-columns: 1fr; }
+    .notes { grid-template-columns: 1fr; gap: 0; }
+    .note { border-top: 1px solid var(--line); padding: 18px 0 22px; }
+    .note:first-child { border-top: 1px solid var(--line); padding-top: 18px; }
+  }
+  @media (max-width: 560px) {
+    .mock nav span:nth-child(n+4) { display: none; }
+    .panel-top { margin-bottom: 44px; }
+    .baseline { flex-direction: column; gap: 2px; }
+    .files { grid-template-columns: 1fr; }
+    .panel-forest { align-items: flex-start; }
+    .icon-xl { width: 76px; height: 76px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="wm-curve" viewBox="0 0 411.5 100">
+    <g fill="currentColor">
+      <path d="M12.5 100.0V0.0H25.0V89.58333333333333H104.16666666666667V100.0Z"/>
+      <path d="M122.83333333333334 100.0V0.0H221.01041666666669V10.416666666666657H135.33333333333334V43.74999999999999H217.4296875V54.166666666666664H135.33333333333334V89.58333333333333H222.83333333333337V100.0Z"/>
+      <path d="M241.5 100.0V0.0H254.0V100.0Z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="11.0">
+      <path d="M 270.50 4 A 200 200 0 0 1 384.50 96"/>
+      <path d="M 270.50 96 A 200 200 0 0 0 384.50 4"/>
+    </g>
+    <circle cx="405.00" cy="93.5" r="6.5" fill="var(--brand-dot, #b45635)"/>
+  </symbol>
+  <symbol id="wm-plain" viewBox="0 0 433.17 100">
+    <g fill="currentColor">
+      <path d="M12.5 100.0V0.0H25.0V89.58333333333333H104.16666666666667V100.0Z"/>
+      <path d="M122.83333333333334 100.0V0.0H221.01041666666669V10.416666666666657H135.33333333333334V43.74999999999999H217.4296875V54.166666666666664H135.33333333333334V89.58333333333333H222.83333333333337V100.0Z"/>
+      <path d="M241.5 100.0V0.0H254.0V100.0Z"/>
+      <path d="M272.6666666666667 100.0 329.5026041666667 47.26562499999999 276.8333333333333 0.0H294.5416666666667L338.16145833333337 39.19270833333333L380.4140625 0.0H398.12239583333337L347.2109375 47.26562499999999L406.0 100.0H388.2916666666667L338.4869791666667 55.338541666666664L290.375 100.0Z"/>
+    </g>
+    <circle cx="426.67" cy="93.50" r="6.5" fill="var(--brand-dot, #b45635)"/>
+  </symbol>
+  <symbol id="ic-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#234d3d"/>
+    <path d="M15.75 50.0V20.0H19.5V46.875H43.25V50.0Z" fill="#f3efe4"/>
+    <circle cx="48" cy="45.5" r="4.2" fill="#b45635"/>
+  </symbol>
+</svg>
+
+<div class="sheet">
+  <header class="top">
+    <div class="top-left">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-mark"/></svg>
+      <span>LEIX / VISUAL IDENTITY</span>
+    </div>
+    <span class="mono top-right">提案 01 · 2026.12</span>
+  </header>
+
+  <div class="intro">
+    <div>
+      <h1>一枚字标，<br>一条<em>轨迹</em>。</h1>
+      <p>为 leix.site 做的字标：延伸几何无衬线打底，X 由两段圆弧交叉而成，句点沿用原来的品牌红。整体接近航天字标的气质，但字形是重新画的，不是任何现成标识的复制。</p>
+    </div>
+    <dl class="intro-meta">
+      <div><dt>用于</dt><dd>页头、页脚、头像、favicon</dd></div>
+      <div><dt>字标</dt><dd>Michroma（OFL，已转轮廓）</dd></div>
+      <div><dt>风格</dt><dd>工程感 / 航天感 / 克制</dd></div>
+    </dl>
+  </div>
+
+  <figure class="panel panel-paper">
+    <div class="panel-top">
+      <span class="mono">主字标 / PRIMARY</span>
+      <span class="mono">字高 18px 起 · SVG</span>
+    </div>
+    <svg class="wordmark-main" viewBox="0 0 411.5 100" role="img" aria-label="LeiX 主字标"><use href="#wm-curve"/></svg>
+    <div class="baseline">
+      <span>延伸字距 · 两段 200 半径圆弧 · 句点</span>
+      <span class="mono">CAP 100 / TRACK 2</span>
+    </div>
+    <figcaption class="panel-caption">
+      字母部分取自 Michroma 的几何骨架，<strong>X 是重新绘制的</strong>：两段同样半径的圆弧向外微弯，在中心交叉，比直线 X 多一点速度感。句点保持赭红，是整套标识里唯一的暖色信号。
+    </figcaption>
+  </figure>
+
+  <div class="duo">
+    <div class="panel panel-dark">
+      <div class="panel-top" style="margin:0">
+        <span class="mono">反白版 / INVERSE</span>
+        <span class="mono">NIGHT #111813</span>
+      </div>
+      <svg class="inverse" viewBox="0 0 411.5 100" role="img" aria-label="LeiX 反白字标"><use href="#wm-curve"/></svg>
+      <p>深色背景下句点切换为暖金，保持可见度，也不破坏克制的整体感。</p>
+    </div>
+    <div class="panel panel-forest">
+      <div>
+        <div class="panel-top" style="margin:0 0 18px">
+          <span class="mono">图标 / MARK</span>
+        </div>
+        <p style="color:#d7e2d8;font-size:13px;line-height:1.7;max-width:220px">L 加句点，作为头像、社媒与 favicon 的统一入口。</p>
+      </div>
+      <svg class="icon-xl" viewBox="0 0 64 64" role="img" aria-label="LeiX L. 图标"><use href="#ic-mark"/></svg>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>页头比例</h2>
+      <span class="mono">WORDMARK / 18PX CAP</span>
+    </div>
+    <div class="mockcard">
+      <div class="mock">
+        <svg class="wm-header" viewBox="0 0 411.5 100" role="img" aria-label="LeiX"><use href="#wm-curve"/></svg>
+        <nav><span>写作</span><span>项目</span><span>关于</span><span>Now</span><span class="sub">订阅 ↗</span></nav>
+      </div>
+      <div class="mock mock-dark">
+        <svg class="wm-header" viewBox="0 0 411.5 100" role="img" aria-label="LeiX"><use href="#wm-curve"/></svg>
+        <nav><span>写作</span><span>项目</span><span>关于</span><span>Now</span><span class="sub">订阅 ↗</span></nav>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted);max-width:620px">页头用 18px 字高，约 74px 宽，和 14px 导航并排时重心稳定。小尺寸下曲线仍然可读。</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>小尺寸测试</h2>
+      <span class="mono">FAVICON / 16PX</span>
+    </div>
+    <div class="icons-layout">
+      <div class="icons-card">
+        <div class="icon-row">
+          <div class="icon-item">
+            <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="64px 图标"><use href="#ic-mark"/></svg>
+            <span class="mono">64 px</span>
+          </div>
+          <div class="icon-item">
+            <svg width="32" height="32" viewBox="0 0 64 64" role="img" aria-label="32px 图标"><use href="#ic-mark"/></svg>
+            <span class="mono">32 px</span>
+          </div>
+          <div class="icon-item">
+            <svg width="16" height="16" viewBox="0 0 64 64" role="img" aria-label="16px 图标"><use href="#ic-mark"/></svg>
+            <span class="mono">16 px</span>
+          </div>
+        </div>
+        <div class="tabmock" aria-label="浏览器标签预览">
+          <div class="tab">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-mark"/></svg>
+            <span>Leix | 用工程思维学英语的程序员</span>
+          </div>
+          <div class="bar"></div>
+        </div>
+      </div>
+      <div class="note-card">
+        <div>
+          <span class="mono">为什么是 L. 而不是 X</span>
+          <h3 style="margin-top:12px">X 在方形里，容易被读成关闭按钮。</h3>
+        </div>
+        <p>圆角方块加一个 X，是关闭、删除、模态框的通用语言。缩到 16px 时，这个误读会被放大。L 加句点更稳，也更像一个人的署名，和「Leix」的个人 IP 定位一致。字标本身仍然保留 X 的曲线记忆。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>备选字形</h2>
+      <span class="mono">PLAIN X / 更克制</span>
+    </div>
+    <div class="alt">
+      <svg viewBox="0 0 433.17 100" role="img" aria-label="LeiX 备选字标"><use href="#wm-plain"/></svg>
+      <div>
+        <h3>保留 Michroma 原生 X</h3>
+        <p>如果不想要太强的航天感，可以直接用字体的原装 X：更中性、更像一个普通技术博客的名字。主方案里的曲线 X 更适合当品牌记忆点。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>构成与交付</h2>
+      <span class="mono">BUILD / FILES</span>
+    </div>
+    <div class="notes">
+      <div class="note">
+        <h3>字形</h3>
+        <p>Michroma（SIL Open Font License）的 L、E、I 骨架 + 自绘曲线 X。已转成 outline，网页不需要加载字体，也不会因系统缺字而变形。</p>
+      </div>
+      <div class="note">
+        <h3>颜色</h3>
+        <div class="rare" style="margin-bottom:10px">
+          <span class="swatch" style="background:#234d3d"></span>
+          <span class="swatch" style="background:#f3efe4"></span>
+          <span class="swatch" style="background:#b45635"></span>
+          <span class="swatch" style="background:#d0ae72"></span>
+        </div>
+        <p>墨绿 #234D3D · 纸白 #F3EFE4 · 赭红 #B45635 · 暖金 #D0AE72。赭红只用于句点，面积越小越有辨识度。</p>
+      </div>
+      <div class="note">
+        <h3>交付</h3>
+        <p>主字标深浅两版、L. 图标、单色版，均为 SVG。页头建议内联使用，颜色用 <code style="font-family:var(--mono);font-size:12px">currentColor</code> 跟随主题。</p>
+      </div>
+    </div>
+    <p class="callout"><strong>关于 SpaceX：</strong>没有复制它的标识。相同的是延伸字距和轨迹曲线这种航天字标的共同气质；X 的弧度、比例和句点都是为本品牌重新设计的。如果未来要注册商标，还是建议单独做一次检索。</p>
+  </section>
+
+  <footer>
+    <div class="section-head" style="border-top:0;padding-top:0;margin-bottom:0">
+      <span class="mono">FILES</span>
+      <span class="mono">PUBLIC / BRAND</span>
+    </div>
+    <div class="files">
+      <code>public/brand/leix-wordmark.svg</code>
+      <code>public/brand/leix-wordmark-ink.svg</code>
+      <code>public/brand/leix-wordmark-cream.svg</code>
+      <code>public/brand/leix-mark.svg</code>
+    </div>
+    <div class="colophon">
+      <span class="mono">LEIX · 2026</span>
+      <span class="mono">SVG · OUTLINED · OFL FONT</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

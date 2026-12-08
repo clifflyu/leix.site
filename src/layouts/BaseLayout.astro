@@ -8,11 +8,79 @@ const {
   description = "Leix，程序员，雅思 8 分，国藩英语作者。记录工程化英语学习、独立开发和长期项目。",
   article = false,
   noindex = false,
+  date,
+  category,
 } = Astro.props;
 
 const pageTitle = title === "Leix" ? "Leix | 用工程思维学英语的程序员" : `${title} | Leix`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonicalUrl = canonical.toString();
 const ogImage = new URL("/og.png", Astro.site);
+const ogImageUrl = ogImage.toString();
+
+const person = {
+  "@type": "Person",
+  "@id": "https://leix.site/#person",
+  name: "Leix",
+  url: "https://leix.site/",
+  description: "程序员，雅思 8 分，国藩英语作者。用工程思维学英语，也把学习过程做成产品。",
+  knowsAbout: ["英语学习", "雅思", "独立开发", "Cloudflare Workers", "内容工程"],
+  sameAs: ["https://github.com/clifflyu"],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": "https://leix.site/#website",
+  url: "https://leix.site/",
+  name: "Leix",
+  description: "工程化英语学习、国藩英语构建日志与长期项目。",
+  inLanguage: "zh-CN",
+  publisher: { "@id": "https://leix.site/#organization" },
+};
+
+const organization = {
+  "@type": "Organization",
+  "@id": "https://leix.site/#organization",
+  name: "Leix",
+  url: "https://leix.site/",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://leix.site/apple-touch-icon.png",
+    width: 180,
+    height: 180,
+  },
+};
+
+const graph: Record<string, unknown>[] = [person, website, organization];
+
+if (article && date) {
+  graph.push({
+    "@type": "BlogPosting",
+    "@id": `${canonicalUrl}#article`,
+    headline: title,
+    description,
+    image: ogImageUrl,
+    url: canonicalUrl,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: "zh-CN",
+    author: { "@id": "https://leix.site/#person" },
+    publisher: { "@id": "https://leix.site/#organization" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    articleSection: category,
+  });
+  graph.push({
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "首页", item: "https://leix.site/" },
+      { "@type": "ListItem", position: 2, name: "写作", item: "https://leix.site/writing/" },
+      { "@type": "ListItem", position: 3, name: title, item: canonicalUrl },
+    ],
+  });
+}
+
+const structuredData = { "@context": "https://schema.org", "@graph": graph };
 ---
 
 <!doctype html>
@@ -20,26 +88,41 @@ const ogImage = new URL("/og.png", Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3efe4" />
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1410" media="(prefers-color-scheme: dark)" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="author" content="Leix" />
+    {noindex ? (
+      <meta name="robots" content="noindex,nofollow" />
+    ) : (
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    )}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Leix" href="/rss.xml" />
 
     <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Leix" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="Leix" />
+    <meta property="og:image:alt" content="LeiX — 用工程思维学英语的程序员" />
+    {article && date && <meta property="article:published_time" content={date} />}
+    {article && date && <meta property="article:modified_time" content={date} />}
+    {article && category && <meta property="article:section" content={category} />}
+    {article && <meta property="article:author" content="https://leix.site/about/" />}
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="LeiX — 用工程思维学英语的程序员" />
 
     <script is:inline>
       (() => {
@@ -52,15 +135,7 @@ const ogImage = new URL("/og.png", Astro.site);
       })();
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: "Leix",
-      url: "https://leix.site/",
-      description: "程序员，雅思 8 分，国藩英语作者。用工程思维学英语，也把学习过程做成产品。",
-      knowsAbout: ["英语学习", "雅思", "独立开发", "Cloudflare Workers", "内容工程"],
-      sameAs: ["https://github.com/clifflyu"]
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <slot name="head" />
   </head>

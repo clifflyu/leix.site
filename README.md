@@ -26,7 +26,7 @@ npm run preview
 - `/about/`：关于 Leix
 - `/now/`：当前状态
 - `/subscribe/`：订阅方式
-- `/rss.xml`、`/sitemap.xml`
+- `/rss.xml`、`/sitemap-index.xml`
 
 ## 内容原则
 

@@ -17,9 +17,8 @@ import { posts } from "../../data/posts";
 
   <section class="wrap" aria-label="文章列表" style="padding-bottom: 84px;">
     <div class="post-grid">
-      {posts.map((post, index) => (
+      {posts.map((post) => (
         <article class="post-card">
-          <span class="post-number">0{index + 1}</span>
           <span class="post-category">{post.category}</span>
           <h3><a href={post.href}>{post.title}</a></h3>
           <p>{post.description}</p>

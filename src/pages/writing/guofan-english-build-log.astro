@@ -4,26 +4,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 const title = "从 0 到 600+ 集：国藩英语构建日志";
 const description = "为什么我要做一个英语听力档案，而不是另一门英语课；以及这个项目里做对了什么、踩过哪些坑。";
 const date = "2026-12-03";
-const href = "https://leix.site/writing/guofan-english-build-log/";
 ---
 
-<BaseLayout title={title} description={description} article>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: title,
-    description,
-    datePublished: date,
-    dateModified: date,
-    inLanguage: "zh-CN",
-    author: { "@type": "Person", name: "Leix", url: "https://leix.site/" },
-    mainEntityOfPage: href
-  })} />
-
+<BaseLayout title={title} description={description} article date={date} category="项目复盘">
   <article>
     <header class="wrap article-header">
       <p class="eyebrow">项目复盘 / 国藩英语</p>
-      <h1>{title}</h1>
+      <h1>从 0 到 600+ 集：<span class="nowrap">国藩英语构建日志</span></h1>
       <p class="article-deck">{description}</p>
       <div class="article-meta">
         <span class="article-category">项目复盘</span>

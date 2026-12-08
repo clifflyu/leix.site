@@ -4,26 +4,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 const title = "一个程序员的雅思 8 分复盘：哪些方法真的有用";
 const description = "不是英语科班，也不是天赋型选手。记录我用工程思维重学英语、考到雅思 8 分后，认为真正有效的几件事。";
 const date = "2026-12-08";
-const href = "https://leix.site/writing/programmer-ielts-8/";
 ---
 
-<BaseLayout title={title} description={description} article>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: title,
-    description,
-    datePublished: date,
-    dateModified: date,
-    inLanguage: "zh-CN",
-    author: { "@type": "Person", name: "Leix", url: "https://leix.site/" },
-    mainEntityOfPage: href
-  })} />
-
+<BaseLayout title={title} description={description} article date={date} category="工程化英语">
   <article>
     <header class="wrap article-header">
       <p class="eyebrow">工程化英语 / 雅思</p>
-      <h1>{title}</h1>
+      <h1>一个程序员的雅思 8 分<span class="nowrap">复盘</span>：哪些方法真的有用</h1>
       <p class="article-deck">{description}</p>
       <div class="article-meta">
         <span class="article-category">工程化英语</span>

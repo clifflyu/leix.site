@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 411.50 100.0" role="img" aria-labelledby="t">
+<title id="t">LeiX</title>
+<g fill="currentColor"><path d="M12.5 100.0V0.0H25.0V89.58333333333333H104.16666666666667V100.0Z"/><path d="M122.83333333333334 100.0V0.0H221.01041666666669V10.416666666666657H135.33333333333334V43.74999999999999H217.4296875V54.166666666666664H135.33333333333334V89.58333333333333H222.83333333333337V100.0Z"/><path d="M241.5 100.0V0.0H254.0V100.0Z"/></g>
+<g fill="none" stroke="currentColor" stroke-width="11.0"><path d="M 270.50 4 A 200 200 0 0 1 384.50 96"/><path d="M 270.50 96 A 200 200 0 0 0 384.50 4"/></g>
+<circle cx="405.00" cy="93.5" r="6.5" fill="var(--brand-dot, #b45635)"/>
+</svg>

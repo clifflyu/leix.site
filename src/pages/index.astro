@@ -5,21 +5,21 @@ import { posts } from "../data/posts";
 
 <BaseLayout>
   <section class="wrap hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Programmer · IELTS 8 · Builder</p>
-      <h1>我用工程思维学英语，<br />也把学习过程<em>做成产品。</em></h1>
-      <p class="hero-lead">
-        我是 Leix，程序员，雅思 8 分，国藩英语作者。这里记录工程化英语学习、独立开发和长期项目。
-      </p>
-      <div class="hero-actions">
-        <a class="button" href="/writing/">读文章 <span>↗</span></a>
-        <a class="button secondary" href="/projects/guofan-english/">了解国藩英语</a>
-      </div>
+    <p class="eyebrow">Programmer · IELTS 8 · Builder</p>
+    <h1>我用工程思维学英语，也把学习过程<em>做成产品。</em></h1>
+    <p class="hero-lead">
+      我是 Leix，程序员，雅思 8 分，国藩英语作者。这里记录工程化英语学习、独立开发和长期项目。
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="/writing/">读文章 <span>↗</span></a>
+      <a class="button secondary" href="/projects/guofan-english/">了解国藩英语</a>
     </div>
 
     <aside class="hero-note" aria-label="最近在做">
-      <span class="note-label">Currently / 2026.12</span>
-      <span class="note-title"><span class="status-dot"></span>正在把英语听力做成基础设施。</span>
+      <div class="note-head">
+        <span class="note-label">Currently / 2026.12</span>
+        <span class="note-title"><span class="status-dot"></span>正在把英语听力做成基础设施。</span>
+      </div>
       <ul class="note-list">
         <li>国藩英语：600+ 集逐句中英对照档案，持续更新</li>
         <li>写一套可复用的精听、词汇与雅思备考方法</li>
@@ -34,7 +34,6 @@ import { posts } from "../data/posts";
         <p class="eyebrow">Selected work</p>
         <h2 id="project-heading">先看作品，再看观点。</h2>
       </div>
-      <span class="section-index">01 / 03</span>
     </div>
 
     <article class="project-card">
@@ -61,13 +60,11 @@ import { posts } from "../data/posts";
         <p class="eyebrow">Writing</p>
         <h2 id="writing-heading">最近写下的。</h2>
       </div>
-      <span class="section-index">02 / 03</span>
     </div>
 
     <div class="post-grid">
-      {posts.map((post, index) => (
+      {posts.map((post) => (
         <article class="post-card">
-          <span class="post-number">0{index + 1}</span>
           <span class="post-category">{post.category}</span>
           <h3><a href={post.href}>{post.title}</a></h3>
           <p>{post.description}</p>
@@ -90,22 +87,18 @@ import { posts } from "../data/posts";
         <p class="eyebrow">Themes</p>
         <h2 id="themes-heading">我长期关心三件事。</h2>
       </div>
-      <span class="section-index">03 / 03</span>
     </div>
 
     <div class="themes-grid">
       <article class="theme-item">
-        <span class="theme-num">01</span>
         <h3>工程化英语学习</h3>
         <p>把听力、词汇、表达和雅思备考拆成可重复、可观察、可复盘的系统，而不是靠意志力硬撑。</p>
       </article>
       <article class="theme-item">
-        <span class="theme-num">02</span>
         <h3>Build in public</h3>
         <p>公开记录国藩英语、内容管线和自动化工具的制作过程，包括决策、成本和踩过的坑。</p>
       </article>
       <article class="theme-item">
-        <span class="theme-num">03</span>
         <h3>长期项目</h3>
         <p>相信结硬寨，打呆仗。关注那些需要持续投入、但会随着时间产生复利的事情。</p>
       </article>
