@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="国藩英语"
+  description="国藩英语：把英语播客做成可检索、可跟读的逐句中英对照档案。Leix 的旗舰项目。"
+>
+  <header class="wrap page-header">
+    <p class="eyebrow">Flagship project / Ongoing</p>
+    <h1>国藩英语</h1>
+    <p class="page-deck">
+      把英语播客做成可检索、可跟读的逐句中英对照档案。不是一个课程，而是一套可以长期使用的英语听力基础设施。
+    </p>
+  </header>
+
+  <section class="wrap" aria-label="项目数据" style="padding-bottom: 72px;">
+    <div class="project-card">
+      <div>
+        <p class="eyebrow">What it is</p>
+        <h3>听见每一个词。</h3>
+        <p>
+          收录 BBC 6 Minute English、EnglishPod、SBS Learn English 等节目，按英音、北美音、澳音分类。
+          每一集提供逐句中英对照、词级时间戳、生词短语标记和跟读音频。
+        </p>
+        <a class="project-link" href="https://learnen.leix.site" target="_blank" rel="noreferrer">访问国藩英语 <span>↗</span></a>
+      </div>
+      <div class="project-metrics" aria-label="项目数据">
+        <div class="metric"><strong>600+</strong><span>集已上线</span></div>
+        <div class="metric"><strong>3</strong><span>种口音</span></div>
+        <div class="metric"><strong>逐词</strong><span>时间戳</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="why">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Why</p>
+        <h2 id="why">为什么要做它？</h2>
+      </div>
+      <span class="section-index">01 / 03</span>
+    </div>
+    <div class="about-grid">
+      <aside class="about-aside">
+        <strong>一个很具体的问题</strong>
+        精听时找不到一个同时具备完整文字、翻译、生词和音频定位的工具。
+      </aside>
+      <div class="about-body">
+        <p>
+          英语学习内容很多，但真正适合“精听”的工具并不多。大部分产品要么只有音频，要么只有文字，
+          要么翻译和时间戳不完整。对于想把一集节目真正听懂的人来说，这些断裂会不断打断学习。
+        </p>
+        <p>
+          国藩英语想解决的就是这个断层：让音频、文字、翻译、词汇和时间轴在同一个页面里对齐。
+          你可以先盲听，再逐句对照，最后跟读；也可以直接跳到没听懂的那一句。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How</p>
+        <h2 id="how">它是怎么工作的？</h2>
+      </div>
+      <span class="section-index">02 / 03</span>
+    </div>
+    <div class="about-grid">
+      <aside class="about-aside">
+        <strong>内容管线</strong>
+        音频 → 转写 → 对齐 → 翻译 → 页面 / API → 小程序
+      </aside>
+      <div class="about-body">
+        <ol>
+          <li><strong>转写：</strong>faster-whisper 词级时间戳，GPU float32，优先保证准确率。</li>
+          <li><strong>结构化：</strong>切句、说话人聚类、翻译逐句对齐，保留可人工校订的空间。</li>
+          <li><strong>发布：</strong>每集生成独立静态页面和 JSON API，音频托管在 R2。</li>
+          <li><strong>分发：</strong>网页、RSS、sitemap、微信小程序，以及微信公众号里的精听入口。</li>
+        </ol>
+        <p>
+          更完整的技术细节写在
+          <a href="/writing/english-listening-data-pipeline/">《把英语听力做成一条数据管道》</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="next">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Next</p>
+        <h2 id="next">接下来。</h2>
+      </div>
+      <span class="section-index">03 / 03</span>
+    </div>
+    <div class="about-grid">
+      <aside class="about-aside">
+        <strong>慢慢做，做久一点</strong>
+        结硬寨，打呆仗，学透英语。
+      </aside>
+      <div class="about-body">
+        <ul>
+          <li>补全 EnglishPod 365，接入 SBS Learn English。</li>
+          <li>优化说话人识别、生词提取和翻译质量。</li>
+          <li>完善小程序、微信搜一搜和网页 SEO。</li>
+          <li>让内容库更适合长期检索、跟读和复习。</li>
+        </ul>
+        <p>
+          国藩英语是 Leix 的旗舰项目，但不是全部。它验证了一件事：
+          用工程思维做英语学习产品，是可行的。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-label="订阅">
+    <div class="subscribe-band">
+      <div>
+        <p class="eyebrow">Use it</p>
+        <h2>从一集你真正想听懂的节目开始。</h2>
+        <p>网页版免费使用。小程序可以在微信里搜索「国藩英语」。</p>
+      </div>
+      <a class="button" href="https://learnen.leix.site" target="_blank" rel="noreferrer">打开国藩英语 <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

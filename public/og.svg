@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#234d3d"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#f3efe4" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="1080" cy="92" r="8" fill="#d9b36c"/>
+  <text x="84" y="176" fill="#d9b98d" font-family="Menlo, Consolas, monospace" font-size="22" letter-spacing="5">PROGRAMMER / IELTS 8 / BUILDER</text>
+  <text x="80" y="350" fill="#f3efe4" font-family="Georgia, 'Times New Roman', serif" font-size="180" letter-spacing="-8">LEIX</text>
+  <text x="84" y="430" fill="#f3efe4" fill-opacity=".8" font-family="Georgia, 'Times New Roman', serif" font-size="42">I learn English like an engineer.</text>
+  <line x1="84" y1="500" x2="1116" y2="500" stroke="#f3efe4" stroke-opacity=".25"/>
+  <text x="84" y="548" fill="#f3efe4" fill-opacity=".55" font-family="Menlo, Consolas, monospace" font-size="20" letter-spacing="2">leix.site</text>
+  <text x="860" y="548" fill="#d9b36c" font-family="Menlo, Consolas, monospace" font-size="16" letter-spacing="2">BUILD · LEARN · SHARE</text>
+</svg>

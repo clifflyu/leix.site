@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { posts } from "../../data/posts";
+---
+
+<BaseLayout
+  title="写作"
+  description="Leix 的写作：工程化英语学习、Build in Public、独立开发与长期项目。"
+>
+  <header class="wrap page-header">
+    <p class="eyebrow">Writing / Notes</p>
+    <h1>把方法写下来，<br /><em>把过程留下来。</em></h1>
+    <p class="page-deck">
+      这里主要写三类东西：怎么用工程思维学英语，怎么把想法做成产品，以及一个长期项目如何慢慢长大。
+    </p>
+  </header>
+
+  <section class="wrap" aria-label="文章列表" style="padding-bottom: 84px;">
+    <div class="post-grid">
+      {posts.map((post, index) => (
+        <article class="post-card">
+          <span class="post-number">0{index + 1}</span>
+          <span class="post-category">{post.category}</span>
+          <h3><a href={post.href}>{post.title}</a></h3>
+          <p>{post.description}</p>
+          <div class="post-meta">
+            <span>{post.displayDate}</span>
+            <span>{post.readingTime}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-label="订阅">
+    <div class="subscribe-band">
+      <div>
+        <p class="eyebrow">RSS / WeChat</p>
+        <h2>不想错过下一篇？</h2>
+        <p>可以用 RSS 阅读器订阅，或者在公众号「国藩英语」找到我。</p>
+      </div>
+      <a class="button" href="/subscribe/">订阅方式 <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

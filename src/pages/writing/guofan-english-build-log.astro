@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "从 0 到 600+ 集：国藩英语构建日志";
+const description = "为什么我要做一个英语听力档案，而不是另一门英语课；以及这个项目里做对了什么、踩过哪些坑。";
+const date = "2026-12-03";
+const href = "https://leix.site/writing/guofan-english-build-log/";
+---
+
+<BaseLayout title={title} description={description} article>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: "zh-CN",
+    author: { "@type": "Person", name: "Leix", url: "https://leix.site/" },
+    mainEntityOfPage: href
+  })} />
+
+  <article>
+    <header class="wrap article-header">
+      <p class="eyebrow">项目复盘 / 国藩英语</p>
+      <h1>{title}</h1>
+      <p class="article-deck">{description}</p>
+      <div class="article-meta">
+        <span class="article-category">项目复盘</span>
+        <span>2026.12</span>
+        <span>10 min read</span>
+        <span>Leix</span>
+      </div>
+    </header>
+
+    <div class="wrap prose">
+      <p>
+        国藩英语不是从“我要做一个英语品牌”开始的。它开始于一个很具体的问题：我想认真精听一集播客，但找不到一个足够顺手的工具。
+      </p>
+      <p>
+        我希望打开一个页面，就能看到完整的逐句文字、中文翻译、生词标记和音频；点一句话能跳转，点一个词能定位；
+        最好还能在手机上继续听。市面上的产品通常只满足其中一部分。
+      </p>
+      <p>
+        于是我先给自己做了一个工具若干，后来它慢慢长成了国藩英语。
+      </p>
+
+      <h2>一、它不是另一门英语课</h2>
+      <p>
+        英语学习内容已经很多了。再做一个“教你学英语”的账号，如果没有独特的方法或长期积累，很难有价值。
+      </p>
+      <p>
+        国藩英语选择的生态位是：<strong>一个可检索、可跟读、可持续积累的英语听力档案。</strong>
+      </p>
+      <p>
+        它不承诺 7 天突破，也不卖焦虑。它做的事情很笨：把一集一集的节目整理好，让学习者可以反复使用。
+        结硬寨，打呆仗，学透英语。
+      </p>
+
+      <h2>二、先做一个最小闭环</h2>
+      <p>
+        第一版没有小程序、没有复杂后台，也没有完美的视觉。它只回答一个问题：
+        能不能把一集音频变成一页真正好用的精听材料？
+      </p>
+      <ol>
+        <li>下载音频，确认来源和完整性。</li>
+        <li>转写，拿到词级时间戳。</li>
+        <li>切句、聚类说话人、翻译。</li>
+        <li>生成网页，支持点击跳转和逐词高亮。</li>
+        <li>把音频放到对象存储，页面引用公开地址。</li>
+      </ol>
+      <p>
+        这个闭环跑通之后，才开始考虑栏目化、批量处理、SEO、小程序和自动化。
+        先证明单集有价值，再放大，而不是一开始就搭一个庞大的系统。
+      </p>
+
+      <h2>三、做对了什么</h2>
+      <h3>1. 把内容当数据管理</h3>
+      <p>
+        每一集都有稳定的 ID、清单、转写、说话人、翻译和页面。批处理可以跳过已完成的内容，
+        失败可以重试，页面生成和源数据之间有明确的对应关系。
+      </p>
+
+      <h3>2. 静态优先，降低长期成本</h3>
+      <p>
+        每集一个静态页面，音频放 R2，API 也是静态 JSON。
+        没有数据库和常驻服务器，访问量上来时也不会因为架构而手忙脚乱。
+      </p>
+
+      <h3>3. 把 SEO 当成产品的一部分</h3>
+      <p>
+        每一集都有独立标题、描述、canonical、结构化数据和 sitemap。
+        这不是为了“讨好搜索引擎”，而是因为一个长期内容库本来就需要清晰的页面结构。
+      </p>
+
+      <h3>4. 不开放半成品</h3>
+      <p>
+        未完成的剧集不生成入口，未整理的栏目显示“正在处理”。宁可少一点，也不要用空页面消耗信任。
+      </p>
+
+      <h2>四、踩过的坑</h2>
+      <ul>
+        <li><strong>转写准确率：</strong>为了速度使用量化模型，结果在专有名词上出错。后来改回 GPU float32。</li>
+        <li><strong>说话人识别：</strong>聚类质量不稳定，不能强行给每个声音贴标签。展示层必须克制。</li>
+        <li><strong>翻译稳定性：</strong>批量请求会失败，需要缓存、重试和人工校对空间。</li>
+        <li><strong>重复页面：</strong>同一集出现多个 URL 会稀释收录，后来统一了 canonical 路径。</li>
+        <li><strong>部署依赖：</strong>GitHub 构建环境没有本地的 ASR、声纹数据，最终改为提交预构建站点。</li>
+      </ul>
+
+      <h2>五、接下来</h2>
+      <p>
+        接下来会继续补全 EnglishPod，接入 SBS Learn English，完善小程序体验，并把微信搜一搜和网页 SEO 做得更稳定。
+      </p>
+      <p>
+        更长期的目标，是让国藩英语成为 Leix 这个个人品牌下的第一个完整作品：
+        它证明一个人可以用工程思维把英语学习做成产品，也证明长期主义不是一句口号。
+      </p>
+
+      <blockquote>
+        先做出一件真正有用的东西，再讲一个更大的故事。
+      </blockquote>
+    </div>
+
+    <footer class="wrap article-end">
+      <p>这是国藩英语构建日志的第一篇，后续会继续记录产品、技术和内容上的进展。</p>
+      <div class="article-nav">
+        <a class="text-link" href="/writing/">← 返回写作</a>
+        <a class="text-link" href="/projects/guofan-english/">项目介绍 <span>→</span></a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>

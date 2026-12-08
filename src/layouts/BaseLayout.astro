@@ -1,0 +1,141 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+const {
+  title = "Leix",
+  description = "Leix，程序员，雅思 8 分，国藩英语作者。记录工程化英语学习、独立开发和长期项目。",
+  article = false,
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title === "Leix" ? "Leix | 用工程思维学英语的程序员" : `${title} | Leix`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3efe4" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Leix" href="/rss.xml" />
+
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Leix" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const theme = localStorage.getItem("leix-theme");
+          if (theme === "dark" || theme === "light") {
+            document.documentElement.dataset.theme = theme;
+          }
+        } catch (error) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Leix",
+      url: "https://leix.site/",
+      description: "程序员，雅思 8 分，国藩英语作者。用工程思维学英语，也把学习过程做成产品。",
+      knowsAbout: ["英语学习", "雅思", "独立开发", "Cloudflare Workers", "内容工程"],
+      sameAs: ["https://github.com/clifflyu"]
+    })} />
+
+    <slot name="head" />
+  </head>
+  <body class={article ? "is-article" : ""}>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <div class="reading-progress" data-progress hidden></div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const themeButton = document.querySelector("[data-theme-toggle]");
+        const navButton = document.querySelector("[data-nav-toggle]");
+        const nav = document.querySelector("[data-nav]");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+        const currentTheme = () =>
+          root.dataset.theme || (systemDark.matches ? "dark" : "light");
+
+        const applyThemeLabel = () => {
+          if (!themeButton) return;
+          const isDark = currentTheme() === "dark";
+          themeButton.setAttribute("aria-label", isDark ? "切换到浅色模式" : "切换到深色模式");
+          themeButton.textContent = isDark ? "☀" : "◐";
+        };
+
+        if (themeButton) {
+          applyThemeLabel();
+          themeButton.addEventListener("click", () => {
+            const next = currentTheme() === "dark" ? "light" : "dark";
+            root.dataset.theme = next;
+            try {
+              localStorage.setItem("leix-theme", next);
+            } catch (error) {}
+            applyThemeLabel();
+          });
+        }
+
+        if (navButton && nav) {
+          const closeNav = () => {
+            nav.removeAttribute("data-open");
+            navButton.setAttribute("aria-expanded", "false");
+          };
+          navButton.addEventListener("click", () => {
+            const open = nav.hasAttribute("data-open");
+            if (open) closeNav();
+            else {
+              nav.setAttribute("data-open", "");
+              navButton.setAttribute("aria-expanded", "true");
+            }
+          });
+          nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+        }
+
+        const progress = document.querySelector("[data-progress]");
+        if (progress && document.body.classList.contains("is-article")) {
+          progress.hidden = false;
+          const update = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+            progress.style.transform = `scaleX(${value})`;
+          };
+          update();
+          window.addEventListener("scroll", update, { passive: true });
+          window.addEventListener("resize", update);
+        }
+
+        document.querySelectorAll("[data-year]").forEach((node) => {
+          node.textContent = String(new Date().getFullYear());
+        });
+      })();
+    </script>
+  </body>
+</html>

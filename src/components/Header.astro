@@ -1,0 +1,28 @@
+---
+const current = Astro.url.pathname;
+const isActive = (prefix: string) => prefix === "/" ? current === "/" : current.startsWith(prefix);
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Leix 首页">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">LEIX<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+      <span class="sr-only">打开导航</span>
+    </button>
+
+    <nav class="site-nav" data-nav id="site-nav" aria-label="主导航">
+      <a href="/writing/" class={isActive("/writing") ? "active" : ""}>写作</a>
+      <a href="/projects/guofan-english/" class={isActive("/projects") ? "active" : ""}>项目</a>
+      <a href="/about/" class={isActive("/about") ? "active" : ""}>关于</a>
+      <a href="/now/" class={isActive("/now") ? "active" : ""}>Now</a>
+      <a class="nav-subscribe" href="/subscribe/">订阅 <span>↗</span></a>
+    </nav>
+
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">◐</button>
+  </div>
+</header>

@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "一个程序员的雅思 8 分复盘：哪些方法真的有用";
+const description = "不是英语科班，也不是天赋型选手。记录我用工程思维重学英语、考到雅思 8 分后，认为真正有效的几件事。";
+const date = "2026-12-08";
+const href = "https://leix.site/writing/programmer-ielts-8/";
+---
+
+<BaseLayout title={title} description={description} article>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: "zh-CN",
+    author: { "@type": "Person", name: "Leix", url: "https://leix.site/" },
+    mainEntityOfPage: href
+  })} />
+
+  <article>
+    <header class="wrap article-header">
+      <p class="eyebrow">工程化英语 / 雅思</p>
+      <h1>{title}</h1>
+      <p class="article-deck">{description}</p>
+      <div class="article-meta">
+        <span class="article-category">工程化英语</span>
+        <span>2026.12</span>
+        <span>9 min read</span>
+        <span>Leix</span>
+      </div>
+    </header>
+
+    <div class="wrap prose">
+      <p>
+        我不是英语科班出身。对我来说，英语曾经是一门“学了很多年，但始终没有真正掌握”的科目。
+        后来我换了一种方式：不再把它当成需要背诵的学科，而是当成一个可以拆解、可以度量、可以迭代的系统。
+      </p>
+      <p>
+        雅思 8 分不是终点，也不能证明我已经“学透英语”。但它至少说明，一个普通程序员用工程方法重学英语，是可以走通一条路的。
+        这篇文章不复述备考鸡汤，只写我认为真正有用的几件事。
+      </p>
+
+      <h2>一、先停止用“刷题量”安慰自己</h2>
+      <p>
+        很多人备考雅思的第一反应是：买真题、背单词、每天打卡。动作很多，但如果没有诊断，努力很容易变成低水平重复。
+      </p>
+      <p>
+        我做的第一件事不是刷题，而是建立一张“问题地图”：
+      </p>
+      <ul>
+        <li>听力：是单词不认识，还是连读听不出，还是注意力跟不上？</li>
+        <li>阅读：是读得慢，还是定位不准，还是同义替换反应不过来？</li>
+        <li>写作：是没有观点，还是结构混乱，还是表达不准确？</li>
+        <li>口语：是没话说，还是发音影响理解，还是语法错误太多？</li>
+      </ul>
+      <p>
+        程序员会熟悉这种做法：先定位瓶颈，再优化。没有测量的努力，通常只是在制造“我很努力”的感觉。
+      </p>
+
+      <h2>二、把听力当成一条输入管线</h2>
+      <p>
+        听力不是“多听就会好”。如果只是把播客当背景音，大脑会很快学会忽略它。真正有效的听力训练，需要一条完整的管线：
+      </p>
+      <ol>
+        <li><strong>输入：</strong>选一段 3–6 分钟、难度略高于当前水平的材料。</li>
+        <li><strong>盲听：</strong>不看文本听 1–2 遍，先抓大意和结构。</li>
+        <li><strong>对照：</strong>逐句看文字稿，标出没听出来的词、连读、弱读和语调。</li>
+        <li><strong>复述：</strong>关掉文本，用自己的话复述内容，再对照原文找差距。</li>
+        <li><strong>复盘：</strong>把错误归类，而不是只记“这题我错了”。</li>
+      </ol>
+      <p>
+        这套流程听起来慢，但它解决的是“听不见”和“听不懂”的不同问题。
+        前者需要语音识别训练，后者需要词汇、语法和背景知识。把两者混在一起，效率通常很低。
+      </p>
+
+      <blockquote>
+        精听不是把一句话听十遍，而是每一次听都有明确的目标。
+      </blockquote>
+
+      <h2>三、词汇要放回语境里</h2>
+      <p>
+        我不推荐孤立地背长单词表。更有效的方式是：从真实材料里收集词，记录它的搭配、例句和使用场景，然后用自己的话造句。
+      </p>
+      <p>
+        程序员学英语有一个优势：我们习惯看文档、读 issue、查 API。这些行为本身就是真实的英语输入。
+        把技术英语和日常英语分开处理，反而会浪费掉大量上下文。
+      </p>
+
+      <h2>四、雅思备考：真题用来定位，不用来堆量</h2>
+      <p>
+        真题最重要的价值不是“做完”，而是暴露问题。我的做法是：
+      </p>
+      <ul>
+        <li>先完整做一套，记录每部分的时间、错误类型和不确定的题。</li>
+        <li>把错题按原因分类：词汇、语音、定位、逻辑、粗心。</li>
+        <li>针对最高频的 1–2 个问题做专项训练，而不是继续刷整套。</li>
+        <li>每周复盘一次，看看错误结构有没有变化。</li>
+      </ul>
+      <p>
+        这很像调优一个系统：先找最大的瓶颈，解决它，再重新测量。不要同时改十个变量。
+      </p>
+
+      <h2>五、程序员真正的优势</h2>
+      <p>
+        不是“逻辑好所以英语好”，而是我们习惯做三件事：
+      </p>
+      <ul>
+        <li><strong>版本化：</strong>保留自己的错题、笔记和录音，观察变化。</li>
+        <li><strong>自动化：</strong>用工具减少重复劳动，把时间留给真正的思考。</li>
+        <li><strong>可观测：</strong>不凭感觉判断进步，而是看数据、看输出、看反馈。</li>
+      </ul>
+      <p>
+        后来我把这套思路做成了国藩英语：把英语节目做成逐句中英对照、可检索、可跟读的档案。
+        它既是我自己的学习工具，也是一次关于“如何把学习方法产品化”的实验。
+      </p>
+
+      <h2>六、8 分之后</h2>
+      <p>
+        雅思 8 分不意味着英语学习结束。相反，它让我更清楚地看到：考试只是一个小窗口，真正的英语能力还包括
+        在会议里听懂不同口音、在文档里抓住关键信息、在表达时让对方准确理解你。
+      </p>
+      <p>
+        所以我现在更愿意把英语学习称为一个长期项目。结硬寨，打呆仗，学透英语。
+        慢一点没关系，重要的是每一步都算数。
+      </p>
+    </div>
+
+    <footer class="wrap article-end">
+      <p>如果这篇文章对你有帮助，可以在公众号「国藩英语」找到我，或者去看看国藩英语的精听档案。</p>
+      <div class="article-nav">
+        <a class="text-link" href="/writing/">← 返回写作</a>
+        <a class="text-link" href="/projects/guofan-english/">了解国藩英语 <span>→</span></a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>

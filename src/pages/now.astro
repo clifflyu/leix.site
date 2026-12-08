@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Now"
+  description="Leix 最近在做什么：国藩英语、工程化英语学习、个人 IP 站与长期项目。"
+>
+  <header class="wrap page-header">
+    <p class="eyebrow">Now / 2026.12</p>
+    <h1>现在，<br /><em>正在发生的事。</em></h1>
+    <p class="page-deck">
+      这是一个不定期更新的 Now 页面。记录当前关注的问题、正在做的项目，以及暂时不做什么。
+    </p>
+  </header>
+
+  <section class="wrap" aria-label="当前状态">
+    <div class="now-grid">
+      <article class="now-block">
+        <h2>正在构建</h2>
+        <p>国藩英语的内容库和小程序体验：补全 EnglishPod，接入 SBS Learn English，完善逐句对齐和跟读。</p>
+      </article>
+
+      <article class="now-block">
+        <h2>正在写</h2>
+        <p>工程化英语学习、独立开发和长期项目。重点不是“分享资料”，而是把方法和构建过程讲清楚。</p>
+      </article>
+
+      <article class="now-block">
+        <h2>正在学</h2>
+        <p>如何把内容、产品和自动化结合得更自然；也在继续打磨英语听力、表达和雅思相关的能力。</p>
+      </article>
+
+      <article class="now-block">
+        <h2>暂时不做</h2>
+        <p>不追求日更，不做速成课，不承诺保分，也不把时间分散到太多平台。先把一个作品做深。</p>
+      </article>
+    </div>
+
+    <p class="now-updated">Last updated · 2026.12 · Shanghai time</p>
+  </section>
+
+  <section class="wrap section" aria-label="订阅">
+    <div class="subscribe-band">
+      <div>
+        <p class="eyebrow">Follow along</p>
+        <h2>想看我接下来做什么？</h2>
+        <p>可以在公众号「国藩英语」或 RSS 里继续跟踪。</p>
+      </div>
+      <a class="button" href="/subscribe/">订阅更新 <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
