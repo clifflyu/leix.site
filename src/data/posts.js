@@ -12,7 +12,7 @@ export const posts = [
   {
     title: "把英语听力做成一条数据管道",
     description:
-      "从音频、Whisper、说话人分离到逐句中英对照页面：国藩英语背后的转写系统是怎么搭起来的。",
+      "从音频、Whisper、说话人分离到逐句中英对照页面：国藩精听背后的转写系统是怎么搭起来的。",
     href: "/writing/english-listening-data-pipeline/",
     category: "构建日志",
     date: "2026-12-06",
@@ -20,7 +20,7 @@ export const posts = [
     readingTime: "12 min",
   },
   {
-    title: "从 0 到 600+ 集：国藩英语构建日志",
+    title: "从 0 到 985 集：国藩精听构建日志",
     description:
       "为什么我要做一个英语听力档案，而不是另一门英语课；以及这个项目里做对了什么、踩过哪些坑。",
     href: "/writing/guofan-english-build-log/",

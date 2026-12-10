@@ -4,7 +4,7 @@ import { posts } from "../data/posts";
 export function GET(context) {
   return rss({
     title: "Leix",
-    description: "工程化英语学习、国藩英语构建日志与长期项目。",
+    description: "工程化英语学习、国藩精听构建日志与长期项目。",
     site: context.site,
     items: posts.map((post) => ({
       title: post.title,
