@@ -1,0 +1,184 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+
+const guide = guides.find((item) => item.slug === "cet-listening");
+
+const toc = [
+  { id: "what", label: "四六级听力考什么" },
+  { id: "diagnose", label: "先做题，再定位问题" },
+  { id: "steps", label: "真题精听六步" },
+  { id: "review", label: "错题复盘模板" },
+  { id: "traps", label: "最常见的五个陷阱" },
+  { id: "plan", label: "4 周备考安排" },
+  { id: "practice", label: "在国藩精听里练" },
+];
+
+const faq = [
+  {
+    question: "先做题还是先精听？",
+    answer:
+      "先限时做题，再精听。做题暴露问题，精听解决问题；顺序反过来，你会用“看文本”掩盖真实的听力问题。",
+  },
+  {
+    question: "一套真题要练多久？",
+    answer:
+      "限时做一遍约 25–30 分钟；对答案、逐句精听和复盘通常需要 1–1.5 小时。可以拆成两天完成，但不要只对答案就结束。",
+  },
+  {
+    question: "听力差要先背单词吗？",
+    answer:
+      "词汇要补，但不要等“背完单词”再练听力。优先背真题里影响理解的词和高频同义替换，在句子里记，而不是孤立背列表。",
+  },
+  {
+    question: "需要听写整篇吗？",
+    answer:
+      "不需要。挑错题对应的 30 秒到 1 分钟片段做听写或逐句复述即可。整篇听写耗时太长，容易把复盘变成抄写。",
+  },
+];
+
+const reviewRows = [
+  ["题号", "错在哪", "原文线索", "同义替换 / 干扰项", "下次动作"],
+  ["第 5 题", "没听到转折", "but 后面才是答案", "cheap → affordable", "专门练转折信号词"],
+  ["第 12 题", "数字混淆", "two-thirds, not half", "half → 50%", "数字/分数专项听写"],
+  ["第 18 题", "词认识但没反应过来", "reschedule → 推迟", "reschedule → postpone", "跟读 + 造句"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    四六级听力的备考误区，是把真题当成“刷题量”：做完、对答案、看解析，然后打开下一套。
+    这样练了很多套，错因却没有变化。
+  </p>
+  <p>
+    更有效的顺序是：限时做题 → 定位错因 → 精听对应片段 → 跟读和复述 → 隔几天复测。
+    真题的价值不是“做完”，而是暴露你到底是词汇、语音、定位还是注意力出了问题。
+  </p>
+
+  <h2 id="what">四六级听力考什么</h2>
+  <p>
+    四级和六级听力都占整套考试的 35%，但题型结构不同：
+  </p>
+  <table>
+    <thead>
+      <tr><th>考试</th><th>题型</th><th>主要难点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>四级</td><td>短篇新闻 3 段、长对话 2 篇、听力篇章 3 篇</td><td>新闻开头信息密集；对话有转折；篇章细节多</td></tr>
+      <tr><td>六级</td><td>长对话 2 篇、听力篇章 2 篇、讲座/讲话 3 篇</td><td>讲座篇幅长、学术词汇多；选项干扰强</td></tr>
+    </tbody>
+  </table>
+  <p>
+    两类考试都在考同一件事：在有限时间内抓住关键信息，并识别选项里的同义替换。
+    所以精听不能只练“听清单词”，还要练“听出信息之间的关系”。
+  </p>
+
+  <h2 id="diagnose">先做题，再定位问题</h2>
+  <p>
+    找一套完整真题，按考试时间限制做一遍。做题时标记两类题：
+  </p>
+  <ul>
+    <li><strong>不确定但选对的题：</strong>说明有猜测成分，不能算真正掌握。</li>
+    <li><strong>做错的题：</strong>对答案后先不要看原文，再听一遍对应片段，看能不能自己修正。</li>
+  </ul>
+  <p>
+    如果第二遍仍然听不懂，再看原文。这个顺序能区分“没听到”和“听到了但没理解”，
+    两者的训练方法完全不同。
+  </p>
+
+  <h2 id="steps">真题精听六步</h2>
+  <h3>1. 限时做题</h3>
+  <p>按考试节奏完成，不暂停、不回放。先拿到真实的错误分布，而不是“慢慢听能对几题”。</p>
+
+  <h3>2. 对答案，标记错因</h3>
+  <p>
+    对完答案先不要看解析。把错题分成五类：词汇、语音、定位、逻辑、粗心。
+    分类之后，你才知道该补什么。
+  </p>
+
+  <h3>3. 错题片段精听</h3>
+  <p>
+    只听错题对应的 30 秒到 1 分钟片段。一句一停，先复述，再对照原文，标出没听出的词和语音现象。
+    不需要从第一题开始逐句听整篇。
+  </p>
+
+  <h3>4. 找原文线索和同义替换</h3>
+  <p>
+    每道错题都要回答两个问题：答案在原文的哪一句？正确选项和原文之间做了什么替换？
+    常见替换包括词性转换、同义表达、上下义和否定/反义。
+  </p>
+
+  <h3>5. 跟读 + 复述</h3>
+  <p>
+    挑错题片段做 3–5 遍跟读，注意转折词、数字和句重音。然后关掉文本，用一句话复述这段说了什么。
+  </p>
+
+  <h3>6. 隔 3 天和 7 天复测</h3>
+  <p>
+    把错题重新听一遍，不看原文、不看答案。如果仍然错，说明问题没有被真正解决；
+    如果已经能听出来，再把这道题放回整套里做一次，检查注意力分配。
+  </p>
+
+  <h2 id="review">错题复盘模板</h2>
+  <p>每次精听至少填一行，积累一周后你会看到自己的错误模式：</p>
+  <div class="table-scroll">
+    <table class="wide">
+      <thead>
+        <tr>{reviewRows[0].map((cell) => <th>{cell}</th>)}</tr>
+      </thead>
+      <tbody>
+        {reviewRows.slice(1).map((row) => (
+          <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <p><strong>重点看“下次动作”：</strong>不要写“多听”“注意听”这种无法执行的目标。写成“专门练 but/however 后的信息”或“数字/分数听写 10 分钟”。</p>
+  </div>
+
+  <h2 id="traps">最常见的五个陷阱</h2>
+  <ol>
+    <li><strong>转折后才是答案：</strong>but、however、actually、in fact 后面常出现修正信息。</li>
+    <li><strong>数字和分数：</strong>half、two-thirds、a quarter、double 等要能快速反应。</li>
+    <li><strong>否定和反义：</strong>not、never、rather than、instead of 会改变整句意思。</li>
+    <li><strong>同义替换：</strong>选项很少直接重复原文词，更多是换一种说法。</li>
+    <li><strong>注意力断点：</strong>一题没听懂就停下来想，会连带丢掉后面两题；先标记，继续往下听。</li>
+  </ol>
+
+  <h2 id="plan">4 周备考安排</h2>
+  <table>
+    <thead>
+      <tr><th>周次</th><th>任务</th><th>重点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>第 1 周</td><td>2 套真题，只做错题精听</td><td>建立错因分类，找出最高频的 1–2 个问题。</td></tr>
+      <tr><td>第 2 周</td><td>2 套真题 + 专项训练</td><td>针对数字、转折、同义替换做 10 分钟专项。</td></tr>
+      <tr><td>第 3 周</td><td>2 套真题 + 跟读复述</td><td>错题片段跟读，练反应速度；开始整套复测。</td></tr>
+      <tr><td>第 4 周</td><td>1–2 套模拟 + 旧题复测</td><td>保持考试节奏，只复习旧错题，不再大量开新题。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="practice">在国藩精听里练</h2>
+  <p>
+    国藩精听收录了四级和六级听力真题，提供逐句英文、中文对照、时间戳回听和重点词汇。
+    建议按“先做 → 再精听 → 最后复测”的顺序使用：
+  </p>
+  <ol>
+    <li>
+      打开
+      <a href="https://learnen.leix.site/cet4/" target="_blank" rel="noreferrer">四级听力真题</a>
+      或
+      <a href="https://learnen.leix.site/cet6/" target="_blank" rel="noreferrer">六级听力真题</a>。
+    </li>
+    <li>先限时做一遍，标记不确定题和错题。</li>
+    <li>只打开错题对应的转写，逐句对照，填复盘表。</li>
+    <li>跟读错题片段，隔 3 天和 7 天复测。</li>
+  </ol>
+  <p>
+    想直接看一套，可以打开
+    <a href="https://learnen.leix.site/cet4/2025-12-set-1" target="_blank" rel="noreferrer">2025 年 12 月四级听力第 1 套</a>
+    或
+    <a href="https://learnen.leix.site/cet6/2025-12-set-1" target="_blank" rel="noreferrer">2025 年 12 月六级听力第 1 套</a>。
+  </p>
+</GuideLayout>

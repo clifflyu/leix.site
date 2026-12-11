@@ -6,8 +6,10 @@ export const posts = [
     href: "/writing/programmer-ielts-8/",
     category: "工程化英语",
     date: "2026-12-08",
+    updated: "2026-12-11",
     displayDate: "2026.12",
     readingTime: "9 min",
+    image: "/og/programmer-ielts-8.png",
   },
   {
     title: "把英语听力做成一条数据管道",
@@ -16,8 +18,10 @@ export const posts = [
     href: "/writing/english-listening-data-pipeline/",
     category: "构建日志",
     date: "2026-12-06",
+    updated: "2026-12-11",
     displayDate: "2026.12",
     readingTime: "12 min",
+    image: "/og/english-listening-data-pipeline.png",
   },
   {
     title: "从 0 到 985 集：国藩精听构建日志",
@@ -26,7 +30,9 @@ export const posts = [
     href: "/writing/guofan-english-build-log/",
     category: "项目复盘",
     date: "2026-12-03",
+    updated: "2026-12-11",
     displayDate: "2026.12",
     readingTime: "10 min",
+    image: "/og/guofan-english-build-log.png",
   },
 ];

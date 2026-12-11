@@ -1,0 +1,207 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+
+const guide = guides.find((item) => item.slug === "ielts-listening");
+
+const toc = [
+  { id: "sections", label: "Section 1–4 分别难在哪" },
+  { id: "method", label: "雅思听力精听六步" },
+  { id: "synonym", label: "同义替换怎么练" },
+  { id: "signals", label: "信号词与干扰项" },
+  { id: "spelling", label: "拼写、数字和单复数" },
+  { id: "plan", label: "4 周备考安排" },
+  { id: "practice", label: "在国藩精听里练" },
+];
+
+const faq = [
+  {
+    question: "雅思听力 8 分需要听懂每个词吗？",
+    answer:
+      "不需要。8 分更依赖稳定的注意力、对同义替换的敏感度，以及在被干扰后继续跟住节奏。个别词听不懂很正常，关键是不能因为一个词丢掉整段。",
+  },
+  {
+    question: "只用 BBC 6 Minute English 够吗？",
+    answer:
+      "不够。BBC 适合练英音、话题词汇和段落理解，但雅思还有表格填空、地图、匹配和讲座等题型。真题用来练题型和定位，BBC/EnglishPod 用来补日常听力。",
+  },
+  {
+    question: "精听时要不要看原文？",
+    answer:
+      "先不看。做完题、重听错题之后，再用原文定位答案句和同义替换。一上来就看原文，会掩盖真实的听力问题。",
+  },
+  {
+    question: "拼写总错怎么办？",
+    answer:
+      "把拼写错误单独建一个清单，按“人名、地名、数字、单复数、常见学术词”分类，每天用 5 分钟听写。拼写问题不解决，听懂了也会失分。",
+  },
+];
+
+const synonymRows = [
+  ["原文", "选项 / 题目", "类型"],
+  ["not open", "closed", "否定/反义"],
+  ["costly", "expensive", "同义替换"],
+  ["reserve", "book", "动词替换"],
+  ["mandatory", "required", "同义替换"],
+  ["mainly", "mostly", "程度替换"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    雅思听力难的不只是语速。它同时考拼写、数字、同义替换、干扰项和注意力。
+    很多人把“听不清”归因于口音，实际上真正丢分的地方，往往是答案句听懂了，但没意识到它在回答题目。
+  </p>
+  <p>
+    所以雅思精听的目标不是“听清每个词”，而是练出三种反应：这个信息是不是答案、它对应哪个选项、下一句会不会推翻它。
+  </p>
+
+  <h2 id="sections">Section 1–4 分别难在哪</h2>
+  <table>
+    <thead>
+      <tr><th>Section</th><th>场景</th><th>主要难点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Section 1</td><td>日常对话，表格/表单填空</td><td>人名、地址、数字、拼写；说话人会自我修正</td></tr>
+      <tr><td>Section 2</td><td>独白，地图/多选/匹配</td><td>方向词、顺序、同义替换；地图题需要边听边定位</td></tr>
+      <tr><td>Section 3</td><td>学术讨论，多选/匹配</td><td>多人观点、干扰项、态度变化；“谁说了什么”容易混</td></tr>
+      <tr><td>Section 4</td><td>讲座，笔记填空</td><td>长段落注意力、学术词汇、信号词和结构</td></tr>
+    </tbody>
+  </table>
+  <p>
+    如果某一 Section 持续丢分，先做专项，而不是继续整套刷题。Section 1 先练拼写和数字；
+    Section 2 练地图方向；Section 3 练观点归属；Section 4 练讲座结构和信号词。
+  </p>
+
+  <h2 id="method">雅思听力精听六步</h2>
+  <h3>1. 限时做题</h3>
+  <p>按考试节奏完成一个 Section 或整套题。不要暂停、回放，也不要在做题时查词。</p>
+
+  <h3>2. 错题重听，先不看原文</h3>
+  <p>
+    对答案后，把错题对应的片段再听 1–2 遍，看能不能自己修正。如果仍然错，再打开原文。
+    这一步能区分“没听到”和“听到了但没理解”。
+  </p>
+
+  <h3>3. 定位答案句，不逐词翻译</h3>
+  <p>
+    每道题都回到原文，找到答案句，标出题目和原文之间的替换关系。不要从头到尾翻译整段，
+    只处理答案句和它前后的一两句。
+  </p>
+
+  <h3>4. 跟读信号词和答案句</h3>
+  <p>
+    挑 5–8 句做跟读，重点模仿转折、强调和修正的语调。雅思里很多答案是“先说一个、再改口”，
+    跟读能帮你对这种节奏更敏感。
+  </p>
+
+  <h3>5. 复述整个 Section</h3>
+  <p>
+    关掉文本，用 30–60 秒复述这个 Section 的场景、结构和关键信息。Section 3/4 尤其适合，
+    因为它能暴露你有没有跟住说话人的观点变化。
+  </p>
+
+  <h3>6. 记录错因，隔 3 天和 7 天复测</h3>
+  <p>
+    错因分为：拼写、词汇、同义替换、定位、注意力、逻辑。每次只选 1–2 个问题作为下一次的目标，
+    不要一次改所有习惯。
+  </p>
+
+  <h2 id="synonym">同义替换怎么练</h2>
+  <p>
+    同义替换是雅思听力的核心。常见类型有四种：
+  </p>
+  <ol>
+    <li><strong>同义词/近义词：</strong>costly → expensive，mainly → mostly。</li>
+    <li><strong>词性或句式转换：</strong>动词变名词，主动变被动，肯定变否定。</li>
+    <li><strong>否定/反义：</strong>not open → closed，not required → optional。</li>
+    <li><strong>上下义/举例：</strong>原文说具体例子，题目用类别词概括。</li>
+  </ol>
+  <table>
+    <thead>
+      <tr>{synonymRows[0].map((cell) => <th>{cell}</th>)}</tr>
+    </thead>
+    <tbody>
+      {synonymRows.slice(1).map((row) => (
+        <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    每做完一套题，把题目和原文的替换关系整理成自己的清单。不要只抄单词，要抄“题目怎么说 / 原文怎么说 / 我为什么没反应过来”。
+  </p>
+
+  <h2 id="signals">信号词与干扰项</h2>
+  <p>
+    雅思听力里，答案经常出现在这些信号词之后：
+  </p>
+  <ul>
+    <li><strong>转折/修正：</strong>but、however、actually、in fact、rather than。</li>
+    <li><strong>因果：</strong>because、so、therefore、the main reason。</li>
+    <li><strong>强调：</strong>the key thing、what's important、especially。</li>
+    <li><strong>顺序：</strong>first、then、after that、finally。</li>
+  </ul>
+  <p>
+    干扰项通常有三种：先给一个错误答案再改口；把选项里的词原样念出来但不回答问题；
+    用多个相似数字或人名让你混淆。精听时要把这些“陷阱句”标出来，而不是只标正确答案。
+  </p>
+
+  <h2 id="spelling">拼写、数字和单复数</h2>
+  <p>
+    这些是“听懂了但拿不到分”的重灾区。建议每天做 5–10 分钟专项听写：
+  </p>
+  <ul>
+    <li>人名、地名、街道名：注意字母拼读和大小写。</li>
+    <li>数字：电话号码、价格、日期、分数、百分比。</li>
+    <li>单复数：听到复数词尾，答案也要写复数。</li>
+    <li>常见学术词：environment、government、development、opportunity 等。</li>
+  </ul>
+  <p>
+    拼写错误单独建清单，每天复听；不要把它混在“听力不好”里。听力再强，拼错也拿不到分。
+  </p>
+
+  <h2 id="plan">4 周备考安排</h2>
+  <table>
+    <thead>
+      <tr><th>周次</th><th>任务</th><th>重点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>第 1 周</td><td>2 套真题 + Section 1/2 专项</td><td>拼写、数字、地图方向；建立错因清单。</td></tr>
+      <tr><td>第 2 周</td><td>2 套真题 + Section 3 专项</td><td>多人观点、干扰项、同义替换。</td></tr>
+      <tr><td>第 3 周</td><td>2 套真题 + Section 4 专项</td><td>讲座结构、信号词、长段落注意力。</td></tr>
+      <tr><td>第 4 周</td><td>1–2 套模拟 + 旧题复测</td><td>保持考试节奏，只复习旧错题和高频替换。</td></tr>
+    </tbody>
+  </table>
+  <p>
+    日常材料可以搭配
+    <a href="/guides/bbc-6-minute-english/">BBC 6 Minute English 精听指南</a>
+    和
+    <a href="/guides/englishpod-365/">EnglishPod 365 使用指南</a>：
+    BBC 练英音和话题段落，EnglishPod 练日常反应速度。真题仍然负责题型和定位。
+  </p>
+
+  <h2 id="practice">在国藩精听里练</h2>
+  <p>
+    国藩精听提供逐句英文、中文对照和时间戳回听，适合做“答案句定位 + 同义替换”训练：
+  </p>
+  <ol>
+    <li>
+      用
+      <a href="https://learnen.leix.site/bbc-6min/" target="_blank" rel="noreferrer">BBC 6 Minute English</a>
+      练英音和话题段落，重点做 Section 4 式的结构复述。
+    </li>
+    <li>
+      用
+      <a href="https://learnen.leix.site/englishpod/" target="_blank" rel="noreferrer">EnglishPod 365</a>
+      练日常对话反应，重点做 Section 1/2 式的信息确认。
+    </li>
+    <li>做题后只打开错题片段，标出答案句、同义替换和干扰项。</li>
+    <li>隔 3 天和 7 天复听同一片段，检查反应速度。</li>
+  </ol>
+  <p>
+    想先看一集英音材料，可以打开
+    <a href="https://learnen.leix.site/bbc-6min/2021-03-11-Whats-The-Key-To-Happiness" target="_blank" rel="noreferrer">What's The Key To Happiness</a>；
+    想看一篇完整的雅思复盘，可以读
+    <a href="/writing/programmer-ielts-8/">一个程序员的雅思 8 分复盘</a>。
+  </p>
+</GuideLayout>

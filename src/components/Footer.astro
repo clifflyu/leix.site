@@ -1,31 +1,42 @@
 ---
 import Mark from "./Mark.astro";
+import { PRODUCT_URL, learnen } from "../data/site.js";
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <Mark class="footer-mark" size={32} />
-      <p>用工程思维学英语，<br />也把学习过程做成产品。</p>
+      <Mark class="footer-mark" size={40} variant="inverse" />
+      <div>
+        <p class="footer-name">Leix</p>
+        <p>用工程思维学英语，<br />也把学习过程做成产品。</p>
+      </div>
     </div>
 
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="页脚导航">
       <div>
         <span class="footer-label">站内</span>
+        <a href="/guides/">精听指南</a>
         <a href="/writing/">写作</a>
-        <a href="/projects/guofan-english/">国藩精听</a>
+        <a href="/projects/guofan-english/">项目档案</a>
         <a href="/about/">关于 Leix</a>
         <a href="/now/">Now</a>
       </div>
       <div>
+        <span class="footer-label">国藩精听</span>
+        <a href={PRODUCT_URL} target="_blank" rel="noreferrer">全部栏目 ↗</a>
+        {learnen.series.map((item) => (
+          <a href={item.url} target="_blank" rel="noreferrer">{item.shortName} ↗</a>
+        ))}
+      </div>
+      <div>
         <span class="footer-label">别处</span>
-        <a href="https://learnen.leix.site" target="_blank" rel="noreferrer">国藩精听 ↗</a>
         <a href="https://github.com/clifflyu" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href="/rss.xml">RSS</a>
         <a href="/subscribe/">订阅</a>
       </div>
-    </div>
+    </nav>
   </div>
 
   <div class="wrap footer-bottom">

@@ -1,0 +1,187 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+
+const guide = guides.find((item) => item.slug === "englishpod-365");
+
+const toc = [
+  { id: "what", label: "EnglishPod 365 是什么" },
+  { id: "level", label: "难度与适合人群" },
+  { id: "order", label: "从哪一集开始" },
+  { id: "method", label: "情景对话精听法" },
+  { id: "output", label: "把输入变成输出" },
+  { id: "mistakes", label: "常见误区" },
+  { id: "plan", label: "3 周练习安排" },
+  { id: "practice", label: "在国藩精听里练" },
+];
+
+const faq = [
+  {
+    question: "EnglishPod 365 适合零基础吗？",
+    answer:
+      "比 BBC 更适合入门，但也不是纯零基础。对话里有自然语速、连读和口语表达，建议至少能读懂简单句子、掌握基础词汇后再开始；完全零基础可以先补发音和核心词汇。",
+  },
+  {
+    question: "它和 BBC 6 Minute English 有什么区别？",
+    answer:
+      "EnglishPod 更偏美音、情景对话和口语表达，适合练“日常怎么说”；BBC 更偏英音、话题讨论和信息结构，适合练“听懂一段观点”。两者可以搭配使用。",
+  },
+  {
+    question: "需要背对话吗？",
+    answer:
+      "不需要整段背诵。挑 3–5 个真正有用的表达，理解使用场景，自己造两个句子，再在复述里用一次。能主动用出来，比背完整段对话更有价值。",
+  },
+  {
+    question: "一天听几集比较合适？",
+    answer:
+      "1 集完整精听，比 3 集只听一遍更有效。时间充裕时，可以一集精听 + 一集泛听；不要为了追进度跳过跟读和复述。",
+  },
+];
+
+const plan = [
+  ["第 1 周", "3 集日常场景", "盲听 + 对照，重点记对话里的高频表达和连读。"],
+  ["第 2 周", "3 集职场/旅行", "加入角色跟读，分 A/B 角色各读一遍，再脱稿复述。"],
+  ["第 3 周", "2 集 + 复习", "挑 5 个表达造句；把前两周的 2 集隔 3 天再听一遍。"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    EnglishPod 365 是一套美音情景英语节目，覆盖职场、旅行、购物、社交等日常场景。
+    和新闻或话题节目不同，它的核心不是“知道一个观点”，而是“在这个场景里，母语者会怎么说”。
+  </p>
+  <p>
+    这让它非常适合练口语和听力之间的那条通道：先听懂对话，再把表达变成自己的。
+    但如果你的目标是雅思 Section 4 或学术讲座，它只能作为补充，不能替代真题和长段落训练。
+  </p>
+
+  <h2 id="what">EnglishPod 365 是什么</h2>
+  <ul>
+    <li><strong>365 集：</strong>覆盖日常、职场、旅行、社交、健康等场景，体量足够长期使用。</li>
+    <li><strong>美音：</strong>对话自然，包含连读、弱读和口语缩略形式，适合熟悉北美口音。</li>
+    <li><strong>结构清晰：</strong>通常包含情景对话、重点词汇/表达和讲解，部分单集还有讨论部分。</li>
+    <li><strong>难度分层：</strong>从初级到中高级都有，可以按场景和难度逐步推进。</li>
+    <li><strong>有完整转写：</strong>国藩精听提供逐句中英对照和时间戳，方便逐句定位。</li>
+  </ul>
+
+  <h2 id="level">难度与适合人群</h2>
+  <p>适合：</p>
+  <ul>
+    <li>能读懂简单句子，但一开口就不知道怎么说的人。</li>
+    <li>想练职场、旅行、社交场景表达的人。</li>
+    <li>雅思目标 5.5–7，想补日常听力和口语素材的人。</li>
+    <li>觉得 BBC 话题节目太难，想先从对话入手的人。</li>
+  </ul>
+  <p>
+    如果你第一遍几乎完全听不懂，先补基础发音和核心词汇；如果第一遍能听懂 80% 以上，
+    可以直接跳到更难的场景，或者把重点放在跟读和复述上。
+  </p>
+
+  <h2 id="order">从哪一集开始</h2>
+  <p>
+    不需要严格按编号刷完 365 集。更合理的方式是“先易后难、按场景选”：
+  </p>
+  <ul>
+    <li>
+      <a href="https://learnen.leix.site/englishpod/ep001-Difficult-Customer" target="_blank" rel="noreferrer">ep001 Difficult Customer</a>
+      —— 经典日常场景，对话短、角色清楚，适合第一次完整精听。
+    </li>
+    <li>
+      <a href="https://learnen.leix.site/englishpod/ep059-Job-Interview-I" target="_blank" rel="noreferrer">ep059 Job Interview I</a>
+      —— 职场场景，适合积累面试和自我介绍的表达。
+    </li>
+    <li>
+      <a href="https://learnen.leix.site/englishpod/ep110-Registering-for-University" target="_blank" rel="noreferrer">ep110 Registering for University</a>
+      —— 校园/行政场景，适合练信息确认和数字、流程表达。
+    </li>
+  </ul>
+  <p>
+    选好后至少练两次：第一次走完整流程，隔 1–3 天再复听，检查哪些表达已经能直接反应出来。
+  </p>
+
+  <h2 id="method">情景对话精听法</h2>
+  <h3>1. 先盲听对话，抓场景和关系</h3>
+  <p>
+    不要一上来就看文本。先听 1–2 遍，回答三个问题：谁在说话？他们在什么场景？他们要解决什么问题？
+    这比逐词听写更接近真实交流。
+  </p>
+
+  <h3>2. 逐句对照，标出“说不出来”的表达</h3>
+  <p>
+    一句一停，先复述，再看英文转写。除了生词，更要标出那些“每个词都认识，但自己不会这样说”的表达。
+    这些才是 EnglishPod 最值钱的部分。
+  </p>
+
+  <h3>3. 分角色跟读</h3>
+  <p>
+    把对话分成 A/B 两个角色，各跟读一遍，再交换。注意语气、停顿和重音，而不是只念对单词。
+    如果某句总是跟不上，单独拆出来练，直到能自然说出来。
+  </p>
+
+  <h3>4. 提炼 3–5 个表达，自己造句</h3>
+  <p>
+    不要抄一整页词汇。挑 3–5 个最可能在你的生活或工作里用到的表达，记搭配和场景，然后自己造两个句子。
+    这一步是把“听懂”变成“能用”的关键。
+  </p>
+
+  <h3>5. 关掉文本，复述场景</h3>
+  <p>
+    用 30–60 秒复述对话：发生了什么、双方怎么回应、结果是什么。尽量用上刚才提炼的表达。
+    可以录音，再对照原文找遗漏。
+  </p>
+
+  <h3>6. 隔天复听，检查反应速度</h3>
+  <p>
+    第二天再听同一集，不看文本。目标不是“记住内容”，而是听到某个表达时能立刻反应出意思和用法。
+  </p>
+
+  <h2 id="output">把输入变成输出</h2>
+  <p>
+    EnglishPod 的优势是场景明确，所以很容易做输出练习。每集至少做一种：
+  </p>
+  <ul>
+    <li><strong>替换练习：</strong>把对话里的关键词换掉，保留句型，说一个新的版本。</li>
+    <li><strong>角色扮演：</strong>一个人分饰两角，或者和朋友各扮演一个角色。</li>
+    <li><strong>场景迁移：</strong>把“餐厅点餐”的表达迁移到“酒店入住”或“退货”。</li>
+    <li><strong>录音复盘：</strong>录下自己的版本，听语气、停顿和表达是否自然。</li>
+  </ul>
+
+  <h2 id="mistakes">常见误区</h2>
+  <ul>
+    <li><strong>只看文本：</strong>看懂对话不等于能听懂、能说出来。</li>
+    <li><strong>背整段对话：</strong>背完就忘，不如掌握 3–5 个可迁移的表达。</li>
+    <li><strong>跳着刷集数：</strong>每集都只听一遍，场景和表达都没有机会复现。</li>
+    <li><strong>忽略跟读：</strong>不跟读就很难发现自己的重音、停顿和连读问题。</li>
+    <li><strong>只学不用：</strong>不造句、不复述，表达永远停留在“认识”层面。</li>
+  </ul>
+
+  <h2 id="plan">3 周练习安排</h2>
+  <table>
+    <thead>
+      <tr><th>周次</th><th>材料</th><th>重点</th></tr>
+    </thead>
+    <tbody>
+      {plan.map(([week, material, focus]) => (
+        <tr><td>{week}</td><td>{material}</td><td>{focus}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="practice">在国藩精听里练</h2>
+  <p>
+    <a href="https://learnen.leix.site/englishpod/" target="_blank" rel="noreferrer">EnglishPod 365 转写档案</a>
+    提供逐句中英对照、词级时间戳和跟读播放器。建议按这个顺序：
+  </p>
+  <ol>
+    <li>先关掉中文，盲听对话 1–2 遍，抓场景和人物关系。</li>
+    <li>打开英文转写，逐句对照，标出“认识但不会用”的表达。</li>
+    <li>挑 5–8 句做角色跟读，再脱稿复述。</li>
+    <li>选 3–5 个表达造句，第二天复听同一集。</li>
+  </ol>
+  <p>
+    想直接开始，可以打开
+    <a href="https://learnen.leix.site/englishpod/ep001-Difficult-Customer" target="_blank" rel="noreferrer">ep001 Difficult Customer</a>
+    或
+    <a href="https://learnen.leix.site/englishpod/ep059-Job-Interview-I" target="_blank" rel="noreferrer">ep059 Job Interview I</a>。
+  </p>
+</GuideLayout>

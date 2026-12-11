@@ -1,20 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { PRODUCT_URL } from "../data/site.js";
 ---
 
 <BaseLayout
-  title="订阅"
-  description="订阅 Leix 的写作：工程化英语学习、国藩精听构建日志和长期项目。"
+  title="订阅：Leix 的写作与国藩精听更新"
+  description="订阅 Leix 的写作：工程化英语学习、国藩精听构建日志与长期项目。可以通过公众号「国藩精听」或 RSS 获取更新。"
+  pageType="page"
+  updated="2026-12-11"
 >
   <header class="wrap page-header">
-    <p class="eyebrow">Subscribe</p>
+    <p class="kicker">Subscribe</p>
     <h1>保持联系，<br /><em>不用追更新。</em></h1>
     <p class="page-deck">
       这里没有日更。文章会在值得写的时候出现，主要关于工程化英语学习、国藩精听的构建，以及长期项目。
     </p>
   </header>
 
-  <section class="wrap" style="padding-bottom: 84px;">
+  <section class="wrap" style="padding-bottom: 72px;">
     <div class="themes-grid">
       <article class="theme-item">
         <h3>微信公众号</h3>
@@ -22,7 +25,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           在微信里搜索公众号「国藩精听」。英语学习、精听方法和国藩精听的更新会优先发在这里。
         </p>
         <p style="margin-top: 18px;">
-          <a class="text-link" href="https://learnen.leix.site" target="_blank" rel="noreferrer">先去国藩精听看看 <span>↗</span></a>
+          <a class="text-link" href={PRODUCT_URL} target="_blank" rel="noreferrer">先去国藩精听看看 <span>↗</span></a>
         </p>
       </article>
 
@@ -51,7 +54,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section class="wrap section" aria-label="阅读">
     <div class="subscribe-band">
       <div>
-        <p class="eyebrow">Start here</p>
+        <p class="kicker">Start here</p>
         <h2>还没读过？从这三篇开始。</h2>
         <p>一个程序员的雅思复盘、国藩精听的构建过程，以及一条英语听力数据管线。</p>
       </div>

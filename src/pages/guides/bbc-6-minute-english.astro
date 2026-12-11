@@ -1,0 +1,181 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+import { learnen } from "../../data/site.js";
+
+const guide = guides.find((item) => item.slug === "bbc-6-minute-english");
+const bbc = learnen.series.find((item) => item.id === "bbc-6min");
+
+const toc = [
+  { id: "why", label: "为什么用 BBC 6 Minute English" },
+  { id: "level", label: "难度与适合人群" },
+  { id: "choose", label: "怎么选集" },
+  { id: "method", label: "6 分钟训练法" },
+  { id: "accent", label: "英音要注意什么" },
+  { id: "problems", label: "常见问题" },
+  { id: "plan", label: "3 周练习安排" },
+  { id: "practice", label: "在国藩精听里练" },
+];
+
+const faq = [
+  {
+    question: "BBC 6 Minute English 适合雅思吗？",
+    answer:
+      "适合练话题词汇、英音和段落理解，但它不能替代雅思真题。建议把 BBC 当作日常精听材料，另外用剑桥雅思真题练 Section 3/4 的题型和同义替换。",
+  },
+  {
+    question: "零基础能听吗？",
+    answer:
+      "不太适合。节目默认听众有中级左右的基础，语速接近正常交流，还会有话题词汇和主持人之间的玩笑。零基础可以先从 EnglishPod 的情景对话开始。",
+  },
+  {
+    question: "要不要先看中文翻译？",
+    answer:
+      "不要。先盲听，再看英文转写，最后才用中文确认理解。中文翻译是保险，不是拐杖；一开始就看中文，听力练习会变成阅读练习。",
+  },
+  {
+    question: "一周听几集比较合适？",
+    answer:
+      "3 集左右，每集完整走一遍精听流程。与其一天听 5 集，不如一周把 3 集各复听两次，让同一批语音和表达真正留下来。",
+  },
+];
+
+const plan = [
+  ["第 1 周", "3 集熟悉话题", "只做盲听 + 逐句对照，重点记录英音的连读和弱读。"],
+  ["第 2 周", "3 集不同话题", "加入跟读，每集挑 5–8 句模仿句重音和停顿。"],
+  ["第 3 周", "2 集 + 复听", "加入复述；把前两周的 2 集隔 3 天再听一遍，检查保留率。"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    BBC 6 Minute English 是 BBC Learning English 的招牌节目：两位主持人用大约 6 分钟讨论一个话题，
+    中间会穿插一个 quiz question、几个重点词汇和一段总结。它长度适中、话题稳定、有完整文本，
+    很适合作为英音精听的“日常主食”。
+  </p>
+  <p>
+    但它不是一门课。节目默认你已经能听懂正常语速的英语，所以真正决定效果的，不是“听了多少集”，
+    而是你有没有按精听流程处理每一集。
+  </p>
+
+  <h2 id="why">为什么用 BBC 6 Minute English</h2>
+  <ul>
+    <li><strong>长度刚好：</strong>6 分钟足够包含主旨、细节和转折，又不至于一次练不完。</li>
+    <li><strong>结构清晰：</strong>开场问题 → 讨论 → 词汇 → 回答开场问题，适合练“抓结构”。</li>
+    <li><strong>英音稳定：</strong>两位主持人语速自然，适合雅思、英式表达和通用听力。</li>
+    <li><strong>话题广：</strong>社会、科技、文化、心理、环境都有，能积累不同领域的背景词汇。</li>
+    <li><strong>有完整转写：</strong>国藩精听提供逐句中英对照和词级时间戳，方便定位问题。</li>
+  </ul>
+
+  <h2 id="level">难度与适合人群</h2>
+  <p>
+    整体难度大致在 B1–B2，部分话题会到 C1。适合：
+  </p>
+  <ul>
+    <li>已经能听懂日常英语，但遇到连读、弱读和话题词汇会卡住的人。</li>
+    <li>雅思目标 6–7.5，想补英音和话题词汇的人。</li>
+    <li>想从“看文本学英语”过渡到“用耳朵学英语”的人。</li>
+  </ul>
+  <p>
+    如果你第一遍只能抓住不到一半的大意，说明材料偏难。可以先从
+    <a href="/guides/englishpod-365/">EnglishPod 365 使用指南</a>
+    里的初级情景对话开始，或者先用中文了解背景，再回来听。
+  </p>
+
+  <h2 id="choose">怎么选集</h2>
+  <p>
+    不要按发布日期从第一集开始刷。先按“熟悉话题 → 中等话题 → 陌生话题”选，降低背景知识带来的干扰。
+    下面三集适合作为起点：
+  </p>
+  <ul>
+    <li>
+      <a href="https://learnen.leix.site/bbc-6min/2020-05-21-The-Soothing-Power-Of-Books" target="_blank" rel="noreferrer">The Soothing Power Of Books</a>
+      —— 话题熟悉，讨论阅读为什么让人放松，适合第一次完整精听。
+    </li>
+    <li>
+      <a href="https://learnen.leix.site/bbc-6min/2021-01-14-For-The-Love-Of-Foreign-Languages" target="_blank" rel="noreferrer">For The Love Of Foreign Languages</a>
+      —— 和学习英语本身相关，词汇复现率高，适合积累“学习/语言”表达。
+    </li>
+    <li>
+      <a href="https://learnen.leix.site/bbc-6min/2021-03-11-Whats-The-Key-To-Happiness" target="_blank" rel="noreferrer">What's The Key To Happiness</a>
+      —— 讨论幸福感，转折和观点多，适合练“听态度”和复述。
+    </li>
+  </ul>
+  <p>
+    选好后不要马上换。同一集至少练两次：第一次走完整流程，隔 1–3 天再复听，检查哪些地方已经能直接听出来。
+  </p>
+
+  <h2 id="method">6 分钟训练法</h2>
+  <p>把 6 分钟节目拆成 15–20 分钟的练习，可以这样安排：</p>
+  <table>
+    <thead>
+      <tr><th>阶段</th><th>做什么</th><th>注意</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>第 1 遍</td><td>完整盲听，记 3–5 个关键词</td><td>不暂停，先抓主旨和开场问题</td></tr>
+      <tr><td>第 2 遍</td><td>再听一次，补细节和数字</td><td>重点听转折、原因和主持人态度</td></tr>
+      <tr><td>逐句对照</td><td>一句一停，看转写，标出没听出的词</td><td>区分生词、连读、弱读和注意力问题</td></tr>
+      <tr><td>跟读</td><td>挑 5–8 句做影子跟读</td><td>模仿句重音、停顿和语调，不追求速度</td></tr>
+      <tr><td>复述</td><td>关掉文本，用 30–60 秒讲一遍</td><td>先说结构，再说细节，最后说态度</td></tr>
+      <tr><td>复盘</td><td>记录 1–2 个下次要验证的点</td><td>比如“数字”“转折后的信息”“弱读”</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>不要做：</strong>第一遍就开中文翻译；每句话都查词；把 6 分钟节目拆成 60 分钟的查词课。</p>
+  </div>
+
+  <h2 id="accent">英音要注意什么</h2>
+  <p>
+    不需要系统学完音标才能开始。先在真实句子里注意三件事：
+  </p>
+  <ul>
+    <li><strong>弱读：</strong>冠词、介词、助动词在句中常被弱读，先抓住实词和句重音。</li>
+    <li><strong>连读：</strong>前一个词以辅音结尾、后一个词以元音开头时，听起来会连在一起。</li>
+    <li><strong>句重音：</strong>说话人重读的词，往往就是信息重点；转折词后面尤其要留意。</li>
+  </ul>
+  <p>
+    跟读时不要只模仿单个单词的发音，要模仿整句的节奏。英音里很多“听不清”不是单词不会，
+    而是重音位置和你以为的不一样。
+  </p>
+
+  <h2 id="problems">常见问题</h2>
+  <ul>
+    <li><strong>语速快：</strong>先接受“不能每个词都听清”，用主旨和结构兜底；跟读会逐步提高处理速度。</li>
+    <li><strong>人名、数字听不清：</strong>单独做数字/拼写训练；听力里先记首字母和大致形状，不要停下来死磕。</li>
+    <li><strong>话题词汇太多：</strong>每集只挑 5–8 个真正影响理解的词，记搭配而不是孤立中文意思。</li>
+    <li><strong>主持人开玩笑听不懂：</strong>先放过。精听的主线是信息结构，不是每个笑点。</li>
+  </ul>
+
+  <h2 id="plan">3 周练习安排</h2>
+  <table>
+    <thead>
+      <tr><th>周次</th><th>材料</th><th>重点</th></tr>
+    </thead>
+    <tbody>
+      {plan.map(([week, material, focus]) => (
+        <tr><td>{week}</td><td>{material}</td><td>{focus}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    三周后如果你发现同一集第二遍能直接听出更多连读，或者复述时不再依赖中文，
+    就说明材料和方法都在起作用。这时再增加集数，而不是一开始就追求数量。
+  </p>
+
+  <h2 id="practice">在国藩精听里练</h2>
+  <p>
+    <a href="https://learnen.leix.site/bbc-6min/" target="_blank" rel="noreferrer">BBC 6 Minute English 转写档案</a>
+    收录了 {bbc.episodes} 集节目，每集都有逐句英文、中文翻译、词级时间戳和跟读播放器。建议按这个顺序用：
+  </p>
+  <ol>
+    <li>打开一集，先关掉中文，盲听 1–2 遍。</li>
+    <li>打开英文转写，逐句对照；点时间戳回到没听清的位置。</li>
+    <li>把生词和语音点分开记录。</li>
+    <li>用跟读模式练 5–8 句，再关掉文本复述。</li>
+    <li>隔 1 天和 3 天复听同一集，检查保留率。</li>
+  </ol>
+  <p>
+    如果你想先感受一下，可以直接打开
+    <a href="https://learnen.leix.site/bbc-6min/2020-05-21-The-Soothing-Power-Of-Books" target="_blank" rel="noreferrer">The Soothing Power Of Books</a>。
+  </p>
+</GuideLayout>

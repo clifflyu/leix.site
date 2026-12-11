@@ -1,125 +1,232 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { learnen, PRODUCT_URL, SERIES_GROUPS } from "../../data/site.js";
+import { buildProductSchema, buildSeriesItemList, buildFaqSchema } from "../../lib/schema.js";
+
+const title = `国藩精听项目档案：${learnen.totalEpisodes} 集英语听力档案的构建复盘`;
+const description =
+  "国藩精听是 Leix 的旗舰项目：把 BBC 6 Minute English、EnglishPod、SBS 和四六级听力做成可检索、可跟读的逐句中英对照档案。这里是项目数据、栏目目录、内容管线与构建复盘。";
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const imageUrl = new URL("/og/project.png", Astro.site).toString();
+
+const breadcrumbs = [
+  { name: "首页", href: "/" },
+  { name: "项目", href: "/projects/guofan-english/" },
+  { name: "国藩精听", href: "/projects/guofan-english/" },
+];
+
+const faq = [
+  {
+    question: "国藩精听免费吗？",
+    answer:
+      "网页版可以免费使用，目前中文翻译也免费。站点的音频与文本仅供个人学习使用，节目版权归原节目方所有。",
+  },
+  {
+    question: "它和 BBC 官方节目有什么区别？",
+    answer:
+      "国藩精听不生产节目，而是把公开的英语节目整理成逐句中英对照、带词级时间戳、可跟读和检索的学习档案。你仍然听到的是原节目的音频。",
+  },
+  {
+    question: "适合什么英语水平？",
+    answer:
+      "栏目覆盖不同难度：BBC 6 Minute English 适合中级到进阶，EnglishPod 覆盖日常情景，SBS 适合熟悉澳音，四六级听力对应考试真题。每集标注了内容年龄分级和语言难度，可按需筛选。",
+  },
+  {
+    question: "有小程序吗？",
+    answer:
+      "有。在微信里搜索「国藩精听」即可使用小程序；网页版和小程序共用栏目和逐集内容。",
+  },
+  {
+    question: "内容多久更新一次？",
+    answer:
+      `栏目会持续补充和校订，本页数据最近同步于 ${learnen.generatedAt}。首页和项目页的数字来自栏目清单，不是手写常量。`,
+  },
+];
+
+const schema = [
+  buildProductSchema(canonicalUrl, imageUrl),
+  buildSeriesItemList(canonicalUrl),
+  buildFaqSchema(canonicalUrl, faq, `${canonicalUrl}#learning-resource`),
+];
 ---
 
 <BaseLayout
-  title="国藩精听"
-  description="国藩精听：把英语播客做成可检索、可跟读的逐句中英对照档案。Leix 的旗舰项目。"
+  title={title}
+  description={description}
+  pageType="project"
+  image="/og/project.png"
+  imageAlt={`国藩精听 — ${learnen.totalEpisodes} 集英语听力档案`}
+  updated={learnen.generatedAt}
+  breadcrumbs={breadcrumbs}
+  schema={schema}
 >
   <header class="wrap page-header">
-    <p class="eyebrow">Flagship project / Ongoing</p>
+    <Breadcrumbs items={breadcrumbs} />
+    <p class="kicker">Project archive / Since 2026</p>
     <h1>国藩精听</h1>
     <p class="page-deck">
-      把英语播客做成可检索、可跟读的逐句中英对照档案。不是一个课程，而是一套可以长期使用的英语听力基础设施。
+      把英语节目和考试听力做成可检索、可跟读的逐句中英对照档案。
+      不是一个课程，而是一套可以长期使用的英语听力基础设施。
     </p>
+    <div class="page-actions">
+      <a class="button" href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
+      <a class="button secondary" href="/writing/guofan-english-build-log/">读构建日志</a>
+    </div>
   </header>
 
-  <section class="wrap" aria-label="项目数据" style="padding-bottom: 72px;">
-    <div class="project-card">
-      <div>
-        <p class="eyebrow">What it is</p>
-        <h3>听见每一个词。</h3>
-        <p>
-          收录 BBC 6 Minute English、EnglishPod、SBS Learn English 等节目，按英音、北美音、澳音分类。
-          每一集提供逐句中英对照、词级时间戳、生词短语标记和跟读音频。
-        </p>
-        <a class="project-link" href="https://learnen.leix.site" target="_blank" rel="noreferrer">访问国藩精听 <span>↗</span></a>
-      </div>
-      <div class="project-metrics" aria-label="项目数据">
-        <div class="metric"><strong>985</strong><span>集已上线</span></div>
-        <div class="metric"><strong>3</strong><span>种口音</span></div>
-        <div class="metric"><strong>逐词</strong><span>时间戳</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="why">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Why</p>
-        <h2 id="why">为什么要做它？</h2>
-      </div>
-    </div>
-    <div class="about-grid">
-      <aside class="about-aside">
-        <strong>一个很具体的问题</strong>
-        精听时找不到一个同时具备完整文字、翻译、生词和音频定位的工具。
-      </aside>
+  <section class="wrap" aria-label="项目数据">
+    <div class="project-hero">
       <div class="about-body">
         <p>
-          英语学习内容很多，但真正适合“精听”的工具并不多。大部分产品要么只有音频，要么只有文字，
-          要么翻译和时间戳不完整。对于想把一集节目真正听懂的人来说，这些断裂会不断打断学习。
+          国藩精听开始于一个很具体的问题：想认真精听一集英语节目时，找不到一个同时具备完整文字、中文翻译、生词提示和音频定位的工具。
+          大部分产品只满足其中一部分，学习过程不断被打断。
         </p>
         <p>
-          国藩精听想解决的就是这个断层：让音频、文字、翻译、词汇和时间轴在同一个页面里对齐。
+          这个项目想解决的就是这个断层：让音频、文字、翻译、词汇和时间轴在同一个页面里对齐。
           你可以先盲听，再逐句对照，最后跟读；也可以直接跳到没听懂的那一句。
         </p>
       </div>
+
+      <div class="project-metrics" aria-label="国藩精听数据">
+        <div class="project-metric"><strong>{learnen.totalEpisodes}</strong><span>集已上线</span></div>
+        <div class="project-metric"><strong>{learnen.seriesCount}</strong><span>个栏目</span></div>
+        <div class="project-metric"><strong>{learnen.podcastAccents.length}</strong><span>种播客口音</span></div>
+        <div class="project-metric"><strong>免费</strong><span>中英对照</span></div>
+        <div class="project-metric"><strong>{learnen.generatedAt}</strong><span>数据最近同步</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="how">
+  <section class="wrap section" aria-labelledby="series-heading">
     <div class="section-head">
       <div>
-        <p class="eyebrow">How</p>
-        <h2 id="how">它是怎么工作的？</h2>
+        <p class="kicker">Directory</p>
+        <h2 id="series-heading">{learnen.seriesCount} 个栏目，{learnen.totalEpisodes} 集。</h2>
+      </div>
+      <span class="muted" style="font-size: 12px; letter-spacing: .04em;">数据来自栏目清单 · {learnen.generatedAt}</span>
+    </div>
+
+    {SERIES_GROUPS.map((group) => (
+      <div class="series-group">
+        <div class="series-group-head">
+          <h3>{group.name}</h3>
+          <span>{group.series.reduce((sum, item) => sum + item.episodes, 0)} 集 · {group.series.length} 个栏目</span>
+        </div>
+        <div class:list={["series-grid", group.series.length === 3 ? "cols-3" : "cols-2"]}>
+          {group.series.map((item) => (
+            <a class="series-card" href={item.url} target="_blank" rel="noreferrer">
+              <span class="series-accent">{item.accent}</span>
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <span class="series-count">{item.episodes} 集</span>
+              <span class="series-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap section" aria-labelledby="features-heading">
+    <div class="section-head">
+      <div>
+        <p class="kicker">What it is</p>
+        <h2 id="features-heading">一集节目，应该能被真正听懂。</h2>
       </div>
     </div>
+
+    <div class="feature-grid">
+      <article class="feature">
+        <span class="feature-num">01</span>
+        <h3>逐句中英对照</h3>
+        <p>英文原文和中文翻译逐句对齐，点击时间戳可以回到音频里的那一秒。</p>
+      </article>
+      <article class="feature">
+        <span class="feature-num">02</span>
+        <h3>词级时间戳</h3>
+        <p>基于 faster-whisper 的词级时间戳，播放时逐词高亮，跟读时能定位到具体表达。</p>
+      </article>
+      <article class="feature">
+        <span class="feature-num">03</span>
+        <h3>免费中文翻译</h3>
+        <p>目前网页版和中文翻译都免费，目标是先把内容和学习体验做扎实。</p>
+      </article>
+      <article class="feature">
+        <span class="feature-num">04</span>
+        <h3>跟读与全局播放器</h3>
+        <p>站内切页不中断音频；可以开启「跟读原文」，让页面跟随当前原文滚动。</p>
+      </article>
+      <article class="feature">
+        <span class="feature-num">05</span>
+        <h3>年龄与难度分级</h3>
+        <p>每集标注内容适龄和语言难度，全部剧集页可以按年龄筛选，按时间或集数排序。</p>
+      </article>
+      <article class="feature">
+        <span class="feature-num">06</span>
+        <h3>网页、小程序、公众号</h3>
+        <p>网页和小程序共用栏目与逐集内容；公众号「国藩精听」提供精听、雅思和词汇入口。</p>
+      </article>
+    </div>
+    <p style="margin-top: 24px;"><a class="text-link" href="/guides/english-listening/">不知道怎么开始？先读精听指南 <span>→</span></a></p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="pipeline-heading">
+    <div class="section-head">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2 id="pipeline-heading">从音频到一页精听材料。</h2>
+      </div>
+      <a class="text-link" href="/writing/english-listening-data-pipeline/">完整数据管线 <span>→</span></a>
+    </div>
+
     <div class="about-grid">
       <aside class="about-aside">
         <strong>内容管线</strong>
         音频 → 转写 → 对齐 → 翻译 → 页面 / API → 小程序
       </aside>
       <div class="about-body">
-        <ol>
-          <li><strong>转写：</strong>faster-whisper 词级时间戳，GPU float32，优先保证准确率。</li>
-          <li><strong>结构化：</strong>切句、说话人聚类、翻译逐句对齐，保留可人工校订的空间。</li>
-          <li><strong>发布：</strong>每集生成独立静态页面和 JSON API，音频托管在 R2。</li>
-          <li><strong>分发：</strong>网页、RSS、sitemap、微信小程序，以及微信公众号里的精听入口。</li>
-        </ol>
         <p>
-          更完整的技术细节写在
-          <a href="/writing/english-listening-data-pipeline/">《把英语听力做成一条数据管道》</a>。
+          这条管线不是为了“转写几个音频”，而是要持续处理几百集节目：每个词有时间戳，英文和中文逐句对齐，
+          处理失败可重试，已完成的内容可复用，最终产物是静态页面和小程序 API，不依赖临时服务器。
         </p>
+        <ol class="pipeline-list">
+          <li class="pipeline-step"><span>01</span><strong>转写</strong><p>faster-whisper 词级时间戳，GPU float32，优先保证准确率。</p></li>
+          <li class="pipeline-step"><span>02</span><strong>对齐</strong><p>切句、说话人聚类、逐句翻译对齐，保留人工校订空间。</p></li>
+          <li class="pipeline-step"><span>03</span><strong>翻译</strong><p>机器翻译逐句生成，按编号保持 1:1；可编辑中文做人工修正。</p></li>
+          <li class="pipeline-step"><span>04</span><strong>发布</strong><p>每集生成独立静态页面和 JSON API，音频托管在 R2。</p></li>
+          <li class="pipeline-step"><span>05</span><strong>分发</strong><p>网页、sitemap、RSS、微信小程序，以及公众号里的精听入口。</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="next">
+  <section class="wrap section" aria-labelledby="faq-heading">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Next</p>
-        <h2 id="next">接下来。</h2>
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-heading">常见问题。</h2>
       </div>
     </div>
-    <div class="about-grid">
-      <aside class="about-aside">
-        <strong>慢慢做，做久一点</strong>
-        结硬寨，打呆仗，学透英语。
-      </aside>
-      <div class="about-body">
-        <ul>
-          <li>继续打磨 985 集内容库的检索、跟读和复习体验。</li>
-          <li>优化说话人识别、生词提取和翻译质量。</li>
-          <li>完善小程序、微信搜一搜和网页 SEO。</li>
-          <li>把精听、词汇和雅思备考方法整理成可复用的学习路径。</li>
-        </ul>
-        <p>
-          国藩精听是 Leix 的旗舰项目，但不是全部。它验证了一件事：
-          用工程思维做英语学习产品，是可行的。
-        </p>
-      </div>
+
+    <div class="faq">
+      {faq.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
     </div>
   </section>
 
-  <section class="wrap section" aria-label="订阅">
+  <section class="wrap section" aria-label="开始使用">
     <div class="subscribe-band">
       <div>
-        <p class="eyebrow">Use it</p>
+        <p class="kicker">Use it</p>
         <h2>从一集你真正想听懂的节目开始。</h2>
-        <p>网页版免费使用。小程序可以在微信里搜索「国藩精听」。</p>
+        <p>网页版免费使用；在微信里搜索「国藩精听」可以打开小程序。</p>
       </div>
-      <a class="button" href="https://learnen.leix.site" target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
+      <a class="button" href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
     </div>
   </section>
 </BaseLayout>

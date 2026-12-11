@@ -1,0 +1,132 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import AuthorBox from "../components/AuthorBox.astro";
+import GuideCard from "../components/GuideCard.astro";
+import { guides } from "../data/guides.js";
+import { learnen, PRODUCT_URL } from "../data/site.js";
+import { buildFaqSchema } from "../lib/schema.js";
+
+const { guide, toc = [], faq = [] } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const displayDate = guide.date.replaceAll("-", ".");
+const displayUpdated = guide.updated.replaceAll("-", ".");
+
+const breadcrumbs = [
+  { name: "首页", href: "/" },
+  { name: "精听指南", href: "/guides/" },
+  { name: guide.title, href: guide.href },
+];
+
+const related = (guide.related || [])
+  .map((slug) => guides.find((item) => item.slug === slug))
+  .filter(Boolean)
+  .slice(0, 2);
+
+const seriesLinks = (guide.series || [])
+  .map((id) => learnen.series.find((item) => item.id === id))
+  .filter(Boolean);
+
+const schema = [
+  ...(faq.length ? [buildFaqSchema(canonicalUrl, faq)] : []),
+];
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  article
+  guide={guide}
+  date={guide.date}
+  updated={guide.updated}
+  category={guide.category}
+  pageType="guide"
+  image={guide.image}
+  imageAlt={guide.title}
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+  <article class="article guide">
+    <header class="wrap article-header">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="kicker">{guide.category} / 精听指南</p>
+      <h1 set:html={guide.titleHtml || guide.title} />
+      <p class="article-deck">{guide.description}</p>
+      <div class="article-meta">
+        <span class="article-category">{guide.category}</span>
+        <time datetime={guide.date}>{displayDate}</time>
+        {guide.updated !== guide.date && <span>更新于 {displayUpdated}</span>}
+        <span>{guide.readingTime}</span>
+        <span>{guide.level}</span>
+        <a href="/about/" rel="author">Leix</a>
+      </div>
+    </header>
+
+    <div class="wrap article-body">
+      {toc.length > 0 && (
+        <nav class="toc" aria-labelledby="toc-heading">
+          <p class="kicker" id="toc-heading">本文目录</p>
+          <ol>
+            {toc.map((item) => (
+              <li><a href={`#${item.id}`}>{item.label}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {faq.length > 0 && (
+        <section class="guide-faq" aria-labelledby="guide-faq-heading">
+          <div class="section-head">
+            <div>
+              <p class="kicker">FAQ</p>
+              <h2 id="guide-faq-heading">常见问题。</h2>
+            </div>
+          </div>
+          <div class="faq">
+            {faq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <AuthorBox />
+
+      <section class="guide-cta" aria-labelledby="guide-cta-heading">
+        <p class="kicker">Practice</p>
+        <h2 id="guide-cta-heading">把方法用在一集节目上。</h2>
+        <p>指南只是地图，真正有用的是打开一集、按下播放，再按步骤走一遍。</p>
+        <div class="guide-cta-links">
+          {seriesLinks.map((item) => (
+            <a class="button secondary" href={item.url} target="_blank" rel="noreferrer">
+              {item.shortName} <span>↗</span>
+            </a>
+          ))}
+          <a class="button" href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-guides-heading">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Keep reading</p>
+              <h2 id="related-guides-heading">继续读。</h2>
+            </div>
+            <a class="text-link" href="/guides/">全部指南 <span>→</span></a>
+          </div>
+          <div class="guide-grid is-related">
+            {related.map((item) => <GuideCard guide={item} />)}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+const { guide } = Astro.props;
+const displayDate = guide.date.slice(0, 7).replace("-", ".");
+---
+
+<a class="guide-card" href={guide.href}>
+  <span class="guide-card-top">
+    <span class="post-category">{guide.category}</span>
+    <span class="guide-level">{guide.level}</span>
+  </span>
+  <h3>{guide.title}</h3>
+  <p>{guide.summary}</p>
+  <span class="guide-meta">{guide.readingTime} · {displayDate}</span>
+  <span class="guide-arrow" aria-hidden="true">↗</span>
+</a>

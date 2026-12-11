@@ -1,0 +1,32 @@
+---
+import { posts } from "../data/posts.js";
+
+const { current } = Astro.props;
+const related = posts.filter((post) => post.href !== current).slice(0, 2);
+---
+
+{related.length > 0 && (
+  <section class="related" aria-labelledby="related-heading">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Keep reading</p>
+        <h2 id="related-heading">继续读。</h2>
+      </div>
+      <a class="text-link" href="/writing/">全部文章 <span>→</span></a>
+    </div>
+
+    <div class="post-list">
+      {related.map((post) => (
+        <article class="post-row">
+          <div class="post-row-meta">
+            <span class="post-category">{post.category}</span>
+            <span>{post.displayDate}</span>
+          </div>
+          <h3><a href={post.href}>{post.title}</a></h3>
+          <p>{post.description}</p>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

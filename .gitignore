@@ -2,3 +2,8 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+.shots/
+.preview.log
+.shot-*.png
+.tmp-test-og.png

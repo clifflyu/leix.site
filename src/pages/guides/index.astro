@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import GuideCard from "../../components/GuideCard.astro";
+import { guideGroups, guides } from "../../data/guides.js";
+import { PRODUCT_URL } from "../../data/site.js";
+import { buildGuideItemList } from "../../lib/schema.js";
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = [buildGuideItemList(canonicalUrl)];
+const breadcrumbs = [
+  { name: "首页", href: "/" },
+  { name: "精听指南", href: "/guides/" },
+];
+
+const groupNotes = {
+  方法: "先把精听从“多听几遍”变成一条有输入、有输出、有复盘的流程。",
+  节目: "按口音、场景和目标选材料，而不是随便打开一集当背景音。",
+  考试: "四六级和雅思的精听重点不同：一个练真题定位，一个练同义替换。",
+};
+---
+
+<BaseLayout
+  title="精听指南：英语精听方法、节目使用与四六级/雅思听力"
+  description={`${guides.length} 篇英语精听指南：从盲听、逐句对照、跟读到复盘，以及 BBC、EnglishPod、SBS、四六级和雅思听力应该怎么练。`}
+  pageType="guides"
+  image="/og/guides.png"
+  imageAlt="Leix 精听指南 — 英语精听方法与材料选择"
+  updated="2026-12-11"
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+  <header class="wrap page-header">
+    <Breadcrumbs items={breadcrumbs} />
+    <p class="kicker">Guides / 精听指南</p>
+    <h1>把精听拆成<em>可以执行的步骤。</em></h1>
+    <p class="page-deck">
+      这里不堆资料，只回答三个问题：精听到底怎么做、不同节目怎么用、四六级和雅思听力该练什么。
+      先从完全指南开始，再按你正在用的材料往下读。
+    </p>
+    <div class="page-actions">
+      <a class="button" href={guides[0].href}>先读完全指南 <span>↗</span></a>
+      <a class="button secondary" href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
+    </div>
+  </header>
+
+  {guideGroups.map((group) => (
+    <section class="wrap section" aria-labelledby={`guide-group-${group.name}`}>
+      <div class="section-head">
+        <div>
+          <p class="kicker">{group.name}</p>
+          <h2 id={`guide-group-${group.name}`}>{group.name === "方法" ? "先建立流程。" : group.name === "节目" ? "再选对材料。" : "最后对准考试。"}</h2>
+        </div>
+        <span class="muted" style="font-size: 12px; letter-spacing: .04em;">{group.guides.length} 篇</span>
+      </div>
+      <p class="muted" style="max-width: 680px; margin: -14px 0 22px; font-size: 14px; line-height: 1.75;">{groupNotes[group.name]}</p>
+      <div class:list={["guide-grid", `cols-${group.guides.length}`]}>
+        {group.guides.map((guide) => <GuideCard guide={guide} />)}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap section" aria-label="开始练习">
+    <div class="subscribe-band">
+      <div>
+        <p class="kicker">Start here</p>
+        <h2>读完方法，就去练一集。</h2>
+        <p>国藩精听把 BBC、EnglishPod、SBS 和四六级听力整理成逐句中英对照，点时间戳可以回到原声。</p>
+      </div>
+      <a class="button" href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,165 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+
+const guide = guides.find((item) => item.slug === "english-podcasts-compared");
+
+const toc = [
+  { id: "compare", label: "四类材料横向对比" },
+  { id: "choose", label: "按目标怎么选" },
+  { id: "accent", label: "英音、美音、澳音怎么搭配" },
+  { id: "week", label: "一周混合训练安排" },
+  { id: "entries", label: "推荐入门剧集" },
+  { id: "mistakes", label: "选材料的常见误区" },
+];
+
+const faq = [
+  {
+    question: "只听一种口音可以吗？",
+    answer:
+      "目标明确时可以。比如只考雅思，可以先集中英音；只准备四六级，真题优先。但基础稳定后，建议每周混听一点其他口音，避免只适应一种发音。",
+  },
+  {
+    question: "BBC、EnglishPod、SBS 哪个最难？",
+    answer:
+      "整体上 BBC 的话题和语速更接近中高级，EnglishPod 的情景对话更容易入门，SBS 介于两者之间，但澳洲口音和本地话题需要适应。难度也取决于具体单集。",
+  },
+  {
+    question: "一集要听几遍？",
+    answer:
+      "精听至少两遍：第一遍盲听，第二遍逐句对照；隔 1–3 天再复听一次。泛听可以一遍过，但不要把泛听算进精听量。",
+  },
+  {
+    question: "需要同时开三档节目吗？",
+    answer:
+      "不需要。一次只主攻一档，另外一档做泛听或周末补充。材料换来换去，问题很难复现，反而看不出进步。",
+  },
+];
+
+const rows = [
+  ["材料", "口音", "单集长度", "难度", "内容", "适合"],
+  ["BBC 6 Minute English", "英音", "约 6 分钟", "B1–B2", "社会、科技、文化话题", "雅思、英音、通用听力"],
+  ["EnglishPod 365", "美音", "约 5–12 分钟", "A2–B2", "日常、职场、旅行情景对话", "口语、入门、场景表达"],
+  ["SBS Learn English", "澳音", "约 8–15 分钟", "B1–B2", "澳洲生活、移民、工作", "澳音、生活场景"],
+  ["四六级听力真题", "考试音频", "约 25–30 分钟/套", "四级/六级", "短篇新闻、长对话、讲座", "四六级备考"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    精听材料没有绝对最好，只有适不适合你现在的目标。选错材料，通常不是“听不懂”，
+    而是难度、口音和内容和你当前要解决的问题不匹配。
+  </p>
+  <p>
+    这篇指南把国藩精听里最常被拿来比较的四类材料放在一起：BBC 6 Minute English、EnglishPod 365、
+    SBS Learn English 和四六级听力真题。先看对比，再按目标选。
+  </p>
+
+  <h2 id="compare">四类材料横向对比</h2>
+  <div class="table-scroll">
+    <table class="wide">
+      <thead>
+        <tr>{rows[0].map((cell) => <th>{cell}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.slice(1).map((row) => (
+          <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    简单说：
+  </p>
+  <ul>
+    <li><strong>BBC：</strong>英音 + 话题讨论，适合雅思和“听懂一段观点”。</li>
+    <li><strong>EnglishPod：</strong>美音 + 情景对话，适合日常口语和“听懂对话在干什么”。</li>
+    <li><strong>SBS：</strong>澳音 + 澳洲生活，适合移民、工作场景和口音适应。</li>
+    <li><strong>CET 真题：</strong>考试音频 + 题型，适合四六级备考和定位训练。</li>
+  </ul>
+
+  <h2 id="choose">按目标怎么选</h2>
+  <table>
+    <thead>
+      <tr><th>你的目标</th><th>主材料</th><th>补充</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>雅思听力</td><td>剑桥雅思真题</td><td>BBC 6 Minute English（英音/话题）+ EnglishPod（日常反应）</td></tr>
+      <tr><td>四六级听力</td><td>四六级真题</td><td>BBC（讲座结构）+ EnglishPod（对话反应）</td></tr>
+      <tr><td>日常口语 / 旅行 / 职场</td><td>EnglishPod 365</td><td>SBS Learn English（生活场景）</td></tr>
+      <tr><td>澳音 / 澳洲生活</td><td>SBS Learn English</td><td>EnglishPod（美音对照）</td></tr>
+      <tr><td>零基础 / 入门</td><td>EnglishPod 初级对话</td><td>发音和核心词汇；暂不建议直接上 BBC 讲座</td></tr>
+    </tbody>
+  </table>
+  <p>
+    一个简单的难度判断：第一遍能抓住 70%–80% 的大意和结构，就是合适；低于 50% 偏难，
+    高于 90% 偏简单。不要用“我听完了”当标准。
+  </p>
+
+  <h2 id="accent">英音、美音、澳音怎么搭配</h2>
+  <p>
+    口音不是越杂越好，也不是只能听一种。更合理的做法是：
+  </p>
+  <ul>
+    <li><strong>阶段 1：</strong>先集中一种口音，建立稳定的语音识别和精听流程。</li>
+    <li><strong>阶段 2：</strong>每周用 1 集其他口音做泛听或轻度精听，熟悉不同的元音、重音和语调。</li>
+    <li><strong>阶段 3：</strong>按考试或工作场景混听，比如雅思主听英音，但每周补一集美音/澳音。</li>
+  </ul>
+  <p>
+    如果你一换口音就完全听不懂，先不要急着“多听几种”，而是回到同一集反复跟读，
+    把连读和弱读的规律吃透，再扩展口音。
+  </p>
+
+  <h2 id="week">一周混合训练安排</h2>
+  <table>
+    <thead>
+      <tr><th>时间</th><th>材料</th><th>任务</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>周一</td><td>BBC 6 Minute English</td><td>完整精听一集：盲听 + 对照 + 跟读 + 复述。</td></tr>
+      <tr><td>周三</td><td>EnglishPod 365</td><td>情景对话精听，提炼 3–5 个表达并造句。</td></tr>
+      <tr><td>周五</td><td>SBS / CET 二选一</td><td>澳音泛听，或四六级真题错题精听。</td></tr>
+      <tr><td>周日</td><td>复习</td><td>复听本周的 1–2 集，只检查旧问题，不开新集。</td></tr>
+    </tbody>
+  </table>
+  <p>
+    这个安排每周只需要 3–4 次、每次 30 分钟左右。重点不是覆盖所有材料，而是让同一批语音和表达重复出现。
+  </p>
+
+  <h2 id="entries">推荐入门剧集</h2>
+  <ul>
+    <li>
+      <strong>BBC：</strong>
+      <a href="https://learnen.leix.site/bbc-6min/2020-05-21-The-Soothing-Power-Of-Books" target="_blank" rel="noreferrer">The Soothing Power Of Books</a>
+      —— 话题熟悉，适合第一次完整精听。
+    </li>
+    <li>
+      <strong>EnglishPod：</strong>
+      <a href="https://learnen.leix.site/englishpod/ep001-Difficult-Customer" target="_blank" rel="noreferrer">ep001 Difficult Customer</a>
+      —— 经典日常场景，对话短、角色清楚。
+    </li>
+    <li>
+      <strong>SBS：</strong>
+      <a href="https://learnen.leix.site/sbs-learn-english/ep43-43-Talking-about-reading-and-books-Med" target="_blank" rel="noreferrer">Talking About Reading And Books</a>
+      —— 话题轻松，适合适应澳音。
+    </li>
+    <li>
+      <strong>四级：</strong>
+      <a href="https://learnen.leix.site/cet4/2025-12-set-1" target="_blank" rel="noreferrer">2025 年 12 月四级听力第 1 套</a>
+      —— 先用真题定位问题，再做错题精听。
+    </li>
+  </ul>
+
+  <h2 id="mistakes">选材料的常见误区</h2>
+  <ul>
+    <li><strong>只看“推荐”，不看目标：</strong>别人说 BBC 好，不代表它适合你现在的水平。</li>
+    <li><strong>同时开太多材料：</strong>每档都听一点，问题永远不重复，无法判断有没有进步。</li>
+    <li><strong>用太难的材料硬撑：</strong>理解度低于 50% 时，学习会变成猜词。</li>
+    <li><strong>只用泛听：</strong>背景音能增加暴露量，但不能替代逐句对照和复述。</li>
+    <li><strong>频繁换口音：</strong>基础没稳就混听，容易把“口音不熟”误判成“听力差”。</li>
+  </ul>
+  <p>
+    选好一档主材料后，至少连续用 2–3 周再评估。如果同一集第二遍能听出更多细节，
+    说明材料和方法都在起作用；如果完全没有变化，再调整难度或流程。
+  </p>
+</GuideLayout>

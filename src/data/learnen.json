@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-10",
+  "source": "learnen",
+  "totalEpisodes": 985,
+  "seriesCount": 5,
+  "podcastAccents": [
+    "英音",
+    "美音",
+    "澳音"
+  ],
+  "series": [
+    {
+      "id": "bbc-6min",
+      "name": "BBC 6 Minute English",
+      "shortName": "BBC 6 Minute English",
+      "accent": "英音",
+      "sourceAccent": "英音",
+      "group": "英语节目",
+      "episodes": 351,
+      "description": "BBC 6 Minute English 是 BBC Learning English 的英音听力节目，每期约 6 分钟讨论一个社会、科技或文化话题。本站提供逐句中英对照文字稿、重点生词短语划线和音频跟读，适合雅思、托福听力精听训练。",
+      "subtitle": "BBC Learning English · 6 Minute English · 逐集音频转写",
+      "url": "https://learnen.leix.site/bbc-6min/",
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "id": "englishpod",
+      "name": "EnglishPod 365",
+      "shortName": "EnglishPod 365",
+      "accent": "美音",
+      "sourceAccent": "北美音",
+      "group": "英语节目",
+      "episodes": 365,
+      "description": "EnglishPod 365 是一套北美音情景英语播客，覆盖职场、旅行、购物、社交等日常场景。本站提供逐句中英对照文字稿、重点生词短语划线和跟读播放，适合中级英语学习者和雅思听力备考。",
+      "subtitle": "EnglishPod 365 · 逐集音频转写 · 中英对照",
+      "url": "https://learnen.leix.site/englishpod/",
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "id": "sbs-learn-english",
+      "name": "SBS Learn English",
+      "shortName": "SBS Learn English",
+      "accent": "澳音",
+      "sourceAccent": "澳音",
+      "group": "英语节目",
+      "episodes": 263,
+      "description": "SBS Learn English 是澳大利亚 SBS 推出的澳音英语学习节目，内容贴近澳洲生活、移民和工作场景。本站提供逐句中英对照文字稿、重点表达整理和音频跟读，适合熟悉澳音的学习者。",
+      "subtitle": "SBS · 澳大利亚英语 · 逐集音频转写",
+      "url": "https://learnen.leix.site/sbs-learn-english/",
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "id": "cet4",
+      "name": "大学英语四级听力",
+      "shortName": "四级听力",
+      "accent": "四级",
+      "sourceAccent": "四级",
+      "group": "考试听力",
+      "episodes": 3,
+      "description": "大学英语四级听力真题，提供逐句英文转写、中文对照、原声回听和重点词汇。",
+      "subtitle": "历年听力真题",
+      "url": "https://learnen.leix.site/cet4/",
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "id": "cet6",
+      "name": "大学英语六级听力",
+      "shortName": "六级听力",
+      "accent": "六级",
+      "sourceAccent": "六级",
+      "group": "考试听力",
+      "episodes": 3,
+      "description": "大学英语六级听力真题，提供逐句英文转写、中文对照、原声回听和重点词汇。",
+      "subtitle": "历年听力真题",
+      "url": "https://learnen.leix.site/cet6/",
+      "updatedAt": "2026-12-10"
+    }
+  ]
+}

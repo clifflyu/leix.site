@@ -1,0 +1,12 @@
+---
+const { guide } = Astro.props;
+---
+
+{guide && (
+  <aside class="guide-callout">
+    <p class="kicker">精听指南</p>
+    <a class="guide-callout-title" href={guide.href}>{guide.title}</a>
+    <p>{guide.summary}</p>
+    <a class="text-link" href={guide.href}>读这篇指南 <span>→</span></a>
+  </aside>
+)}

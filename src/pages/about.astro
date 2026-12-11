@@ -1,27 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { learnen, PRODUCT_URL } from "../data/site.js";
 ---
 
 <BaseLayout
-  title="关于"
-  description="Leix：程序员，雅思 8 分，国藩精听作者。用工程思维学英语，也把学习过程做成产品。"
+  title="关于：程序员、雅思 8 分与国藩精听作者"
+  description={`Leix：程序员，雅思 8 分，国藩精听作者。用工程思维学英语，维护 ${learnen.totalEpisodes} 集英语听力档案，也把学习过程做成产品。`}
+  pageType="about"
+  image="/og/about.png"
+  imageAlt="关于 Leix — 程序员，雅思 8 分，国藩精听作者"
+  updated="2026-12-11"
 >
   <header class="wrap page-header">
-    <p class="eyebrow">About / Leix</p>
-    <h1>我是 Leix，一个把英语当作<em>长期项目</em>的程序员。</h1>
+    <p class="kicker">About / Leix</p>
+    <h1>我是 Leix，一个把英语当作<em><span class="nowrap">长期项目</span></em>的程序员。</h1>
     <p class="page-deck">
       我不是英语科班出身，也没有把“成为英语博主”当作目标。
       我只是想认真学英语，然后把过程中真正有用的东西做成产品。
     </p>
   </header>
 
-  <section class="wrap" style="padding-bottom: 84px;">
+  <section class="wrap" style="padding-bottom: 72px;">
     <div class="about-grid">
       <aside class="about-aside">
         <strong>Leix</strong>
         程序员<br />
         雅思 8 分<br />
-        国藩精听作者
+        国藩精听作者<br />
+        {learnen.totalEpisodes} 集听力档案
       </aside>
 
       <div class="about-body">
@@ -44,8 +50,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           英语学习也是一样：没有那么多捷径，真正有效的东西往往很朴素。
         </p>
         <p>
-          国藩精听是这套方法的产品化尝试。它把英语节目整理成逐句中英对照、可检索、可跟读的档案，
-          让“学透英语”不只停留在口号上。
+          国藩精听是这套方法的产品化尝试。它把英语节目和考试听力整理成逐句中英对照、可检索、可跟读的档案，
+          目前收录 {learnen.seriesCount} 个栏目、{learnen.totalEpisodes} 集内容，网页和小程序共用同一套栏目与逐集内容。
         </p>
 
         <h2>我在做什么</h2>
@@ -67,7 +73,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <div class="timeline">
           <div class="timeline-item">
             <span>Now</span>
-            <p>继续完善国藩精听，打磨 985 集内容库和小程序体验。</p>
+            <p>继续完善国藩精听，打磨 {learnen.totalEpisodes} 集内容库、网页和小程序体验。</p>
           </div>
           <div class="timeline-item">
             <span>Build</span>
@@ -85,8 +91,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <p style="margin-top: 36px;">
           想继续了解，可以看
-          <a href="/projects/guofan-english/">国藩精听项目</a>，
-          或者读<a href="/writing/">最近的写作</a>。
+          <a href="/projects/guofan-english/">国藩精听项目档案</a>，
+          <a href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听</a>，
+          或者读<a href="/writing/">最近的写作</a>和<a href="/guides/">精听指南</a>。
         </p>
       </div>
     </div>

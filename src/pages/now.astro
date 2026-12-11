@@ -1,13 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { learnen, PRODUCT_URL } from "../data/site.js";
 ---
 
 <BaseLayout
-  title="Now"
-  description="Leix 最近在做什么：国藩精听、工程化英语学习、个人 IP 站与长期项目。"
+  title="Now：最近在做什么"
+  description={`Leix 最近在做什么：国藩精听 ${learnen.totalEpisodes} 集听力档案、工程化英语学习、个人 IP 站与长期项目。`}
+  pageType="page"
+  updated="2026-12-11"
 >
   <header class="wrap page-header">
-    <p class="eyebrow">Now / 2026.12</p>
+    <p class="kicker">Now / 2026.12</p>
     <h1>现在，<br /><em>正在发生的事。</em></h1>
     <p class="page-deck">
       这是一个不定期更新的 Now 页面。记录当前关注的问题、正在做的项目，以及暂时不做什么。
@@ -18,7 +21,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="now-grid">
       <article class="now-block">
         <h2>正在构建</h2>
-        <p>国藩精听的内容库和小程序体验：985 集已上线，继续打磨逐句对齐、跟读、检索和稳定性。</p>
+        <p>
+          国藩精听的内容库、网页和小程序体验：{learnen.totalEpisodes} 集已上线，{learnen.seriesCount} 个栏目，
+          继续打磨逐句对齐、跟读、检索和稳定性。
+        </p>
       </article>
 
       <article class="now-block">
@@ -43,11 +49,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <section class="wrap section" aria-label="订阅">
     <div class="subscribe-band">
       <div>
-        <p class="eyebrow">Follow along</p>
+        <p class="kicker">Follow along</p>
         <h2>想看我接下来做什么？</h2>
-        <p>可以在公众号「国藩精听」或 RSS 里继续跟踪。</p>
+        <p>可以在公众号「国藩精听」或 RSS 里继续跟踪；也可以直接打开网页版。</p>
       </div>
-      <a class="button" href="/subscribe/">订阅更新 <span>↗</span></a>
+      <a class="button" href={PRODUCT_URL} target="_blank" rel="noreferrer">打开国藩精听 <span>↗</span></a>
     </div>
   </section>
 </BaseLayout>

@@ -5,12 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "sync:learnen": "node scripts/sync-learnen.mjs",
+    "prebuild": "node scripts/sync-learnen.mjs",
+    "og": "node scripts/sync-learnen.mjs && node scripts/generate-og.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "verify": "npm run build && npm run audit:seo"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
     "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6"
   }
 }
