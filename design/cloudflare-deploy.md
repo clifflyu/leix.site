@@ -18,7 +18,7 @@
 
 1. **Always Use HTTPS**：SSL/TLS → Edge Certificates 开启。Worker 只处理 HTTPS 请求的响应头，裸 HTTP 入口最好交给 Cloudflare 统一跳转。
 2. **SSL/TLS 模式**：确认是 **Full (strict)**。
-3. **Google Search Console**：提交 `https://leix.site/sitemap-index.xml`，删除旧的 `/sitemap.xml` 记录；检查 16 个页面的收录与 Core Web Vitals。
+3. **Google Search Console**：提交 `https://leix.site/sitemap-index.xml`，删除旧的 `/sitemap.xml` 记录；检查 18 个页面的收录与 Core Web Vitals。
 4. **Bing Webmaster Tools**：提交同一条 sitemap；可启用 IndexNow（新增文章或指南后推送 URL）。
 5. **百度搜索资源平台**：验证文件已在 `public/baidu_verify_codeva-KfzLWuDMIZ.html`，线上地址可直接访问；提交 sitemap 索引，并对新文章或指南使用普通收录/推送 API。
 6. **Rich Results Test**：抽测首页、项目页、一篇文章和一篇指南，确认 `Person`、`BlogPosting`、`Article`、`LearningResource`、`ItemList`、`FAQPage`、`BreadcrumbList` 无错误。

@@ -1,0 +1,198 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+import { learnen } from "../../data/site.js";
+
+const guide = guides.find((item) => item.slug === "sbs-learn-english");
+const sbs = learnen.series.find((item) => item.id === "sbs-learn-english");
+
+const toc = [
+  { id: "what", label: "SBS Learn English 是什么" },
+  { id: "level", label: "难度与适合人群" },
+  { id: "choose", label: "怎么选集" },
+  { id: "method", label: "生活场景精听法" },
+  { id: "accent", label: "澳音要注意什么" },
+  { id: "problems", label: "常见问题" },
+  { id: "plan", label: "3 周练习安排" },
+  { id: "practice", label: "在国藩精听里练" },
+];
+
+const faq = [
+  {
+    question: "SBS Learn English 适合雅思吗？",
+    answer:
+      "可以作为补充，但不建议作为主材料。雅思听力以英音和考试题型为主，BBC 6 Minute English 和剑桥真题更贴近；SBS 更适合练澳洲口音、生活场景和真实交流。",
+  },
+  {
+    question: "澳洲口音很难吗？",
+    answer:
+      "不是“更难”，而是不同。元音位置、连读和句调会让你一开始不习惯。先固定听同一位主持人，适应语速和发音，再扩展其他口音；不要用夸张的口音印象代替真实听感。",
+  },
+  {
+    question: "要不要先看中文翻译？",
+    answer:
+      "不要。先盲听抓场景和人物关系，再看英文转写，最后用中文确认理解。SBS 的很多内容依赖澳洲本地背景，先了解场景比逐词翻译更有用。",
+  },
+  {
+    question: "一周听几集比较合适？",
+    answer:
+      "2–3 集完整精听，另外可以用 1–2 集做泛听。SBS 单集通常比 BBC 6 分钟长，重点是走完“盲听—对照—跟读—复述”，而不是追求集数。",
+  },
+];
+
+const plan = [
+  ["第 1 周", "2–3 集生活场景", "盲听 + 对照，重点适应澳音的元音和连读。"],
+  ["第 2 周", "2–3 集工作/移民场景", "加入跟读，分角色练对话；记录本地表达和地名。"],
+  ["第 3 周", "2 集 + 复听", "加入复述；把前两周的 1–2 集隔 3 天再听一遍。"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    SBS Learn English 是澳大利亚 SBS 推出的英语学习节目，内容围绕澳洲生活、移民、工作和文化场景。
+    它不像新闻节目那样追热点，而是把“在澳洲生活真正会遇到什么”拆成一集一集的小对话和讲解。
+  </p>
+  <p>
+    如果你已经能用 BBC 或 EnglishPod 做基础精听，想熟悉另一种口音，或者准备去澳洲学习、工作、生活，
+    SBS 是一个很合适的补充材料。它的价值不只是口音，而是场景和文化背景。
+  </p>
+
+  <h2 id="what">SBS Learn English 是什么</h2>
+  <ul>
+    <li><strong>澳音：</strong>主持人和对话嘉宾使用澳大利亚英语，适合扩展口音适应范围。</li>
+    <li><strong>生活场景：</strong>租房、看病、找工作、银行、交通、社区、节日等真实话题。</li>
+    <li><strong>体量足够：</strong>国藩精听目前收录 {sbs.episodes} 集，可以长期按场景挑选。</li>
+    <li><strong>结构清晰：</strong>通常包含对话、讲解和重点表达，适合逐句精听和角色跟读。</li>
+    <li><strong>有完整转写：</strong>逐句中英对照和时间戳，方便定位没听清的位置。</li>
+  </ul>
+
+  <h2 id="level">难度与适合人群</h2>
+  <p>适合：</p>
+  <ul>
+    <li>已经能用短材料完成一次精听，想熟悉澳音的人。</li>
+    <li>准备去澳洲留学、工作、移民，想提前适应生活场景的人。</li>
+    <li>雅思目标 6 分以上，想补充真实对话和文化背景的人。</li>
+    <li>不想只学“考试英语”，想把英语放进生活里的人。</li>
+  </ul>
+  <p>
+    如果你还在打基础，建议先从
+    <a href="/guides/englishpod-365/">EnglishPod 365 使用指南</a>
+    的情景对话开始；SBS 的单集更长，本地话题也更多，等能稳定完成 3–6 分钟材料后再进入会更顺。
+  </p>
+
+  <h2 id="choose">怎么选集</h2>
+  <p>
+    先按“你最近会遇到的场景”选，而不是按编号刷。下面三集适合作为起点：
+  </p>
+  <ul>
+    <li>
+      <a href="https://learnen.leix.site/sbs-learn-english/ep43-43-Talking-about-reading-and-books-Med" target="_blank" rel="noreferrer">Talking About Reading And Books</a>
+      —— 话题轻松，适合第一次适应澳音和节目节奏。
+    </li>
+    <li>
+      <a href="https://learnen.leix.site/sbs-learn-english/ep117-117-Borrowing-books-at-the-library-Med" target="_blank" rel="noreferrer">Borrowing Books At The Library</a>
+      —— 图书馆场景，信息确认和流程表达多，适合练细节。
+    </li>
+    <li>
+      <a href="https://learnen.leix.site/sbs-learn-english/ep11-11-How-to-answer-common-interview-questions-Preparing-for-a-job-interview" target="_blank" rel="noreferrer">How To Answer Common Interview Questions</a>
+      —— 职场场景，适合积累面试和自我介绍表达。
+    </li>
+  </ul>
+  <p>
+    选好后至少练两次：第一次走完整流程，隔 1–3 天再复听，检查哪些澳音和表达已经能直接反应出来。
+  </p>
+
+  <h2 id="method">生活场景精听法</h2>
+  <h3>1. 先盲听，抓场景和人物关系</h3>
+  <p>
+    第一遍不要看文本。先回答：这是在哪？谁在说话？他们要解决什么问题？
+    SBS 的很多内容依赖场景，先抓住“在做什么”，比逐词听清更重要。
+  </p>
+
+  <h3>2. 逐句对照，标出澳音和本地信息</h3>
+  <p>
+    一句一停，先复述，再看英文转写。除了生词，重点标出：
+  </p>
+  <ul>
+    <li>和你熟悉的英美音不一样的元音、连读和句调。</li>
+    <li>澳洲地名、机构名、职位名和文化背景。</li>
+    <li>“每个词都认识，但自己不会这样说”的本地表达。</li>
+  </ul>
+
+  <h3>3. 跟读和角色扮演</h3>
+  <p>
+    挑 5–8 句做跟读，再分角色把对话演一遍。注意语气、停顿和重音，而不是只念对单词。
+    如果场景是办事或面试，可以把自己的信息替换进去，做一次真实一点的练习。
+  </p>
+
+  <h3>4. 复述场景</h3>
+  <p>
+    关掉文本，用 30–60 秒复述：发生了什么、双方怎么回应、结果是什么。尽量用上刚学到的表达。
+  </p>
+
+  <h3>5. 记录本地表达，不背整段</h3>
+  <p>
+    每集挑 3–5 个最可能在生活里用到的表达，记搭配和场景，再自己造两个句子。
+    SBS 的价值在于“能用”，不在于背完一整段对话。
+  </p>
+
+  <h3>6. 隔天复听</h3>
+  <p>
+    第二天再听同一集，不看文本。目标不是记住内容，而是听到某个表达时能立刻反应出意思和用法。
+  </p>
+
+  <h2 id="accent">澳音要注意什么</h2>
+  <p>
+    不需要先学一套“澳洲口音教程”再开始。先在真实句子里注意三件事：
+  </p>
+  <ul>
+    <li><strong>元音位置：</strong>同一个词在澳音里可能和你熟悉的英音/美音不同，先接受差异，再用跟读模仿。</li>
+    <li><strong>连读和弱读：</strong>介词、冠词、助动词在句中会变轻，先抓实词和句重音。</li>
+    <li><strong>句调：</strong>陈述句的升降调会影响态度和重点，跟读时模仿整句节奏，而不是只模仿单词。</li>
+  </ul>
+  <p>
+    不要用夸张的刻板印象替代真实听感。先固定听同一位主持人，适应他的语速和发音，再扩展到其他说话人。
+  </p>
+
+  <h2 id="problems">常见问题</h2>
+  <ul>
+    <li><strong>地名和机构名听不懂：</strong>先记首字母和大致形状，不要停下来死磕；精听时再查。</li>
+    <li><strong>文化背景不熟：</strong>先看中文了解场景，再回去听英文；背景知识也是听力的一部分。</li>
+    <li><strong>单集比 BBC 长：</strong>可以拆成两段练，但不要只做前半段就换下一集。</li>
+    <li><strong>说话人语速快：</strong>先接受“不能每个词都听清”，用场景和结构兜底，跟读会逐步提高处理速度。</li>
+  </ul>
+
+  <h2 id="plan">3 周练习安排</h2>
+  <table>
+    <thead>
+      <tr><th>周次</th><th>材料</th><th>重点</th></tr>
+    </thead>
+    <tbody>
+      {plan.map(([week, material, focus]) => (
+        <tr><td>{week}</td><td>{material}</td><td>{focus}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    如果三周后你发现同一集第二遍能直接听出更多连读，或者复述时不再依赖中文，
+    就说明澳音和方法都在起作用。这时再增加集数或换更难的生活场景。
+  </p>
+
+  <h2 id="practice">在国藩精听里练</h2>
+  <p>
+    <a href="https://learnen.leix.site/sbs-learn-english/" target="_blank" rel="noreferrer">SBS Learn English 转写档案</a>
+    提供逐句英文、中文翻译、词级时间戳和跟读播放器。建议按这个顺序：
+  </p>
+  <ol>
+    <li>打开一集，先关掉中文，盲听 1–2 遍，抓场景和人物关系。</li>
+    <li>打开英文转写，逐句对照，标出澳音、生词和本地信息。</li>
+    <li>挑 5–8 句跟读，再分角色演一遍。</li>
+    <li>关掉文本复述，隔 1 天和 3 天复听。</li>
+  </ol>
+  <p>
+    想直接开始，可以打开
+    <a href="https://learnen.leix.site/sbs-learn-english/ep43-43-Talking-about-reading-and-books-Med" target="_blank" rel="noreferrer">Talking About Reading And Books</a>
+    或
+    <a href="https://learnen.leix.site/sbs-learn-english/ep11-11-How-to-answer-common-interview-questions-Preparing-for-a-job-interview" target="_blank" rel="noreferrer">How To Answer Common Interview Questions</a>。
+  </p>
+</GuideLayout>

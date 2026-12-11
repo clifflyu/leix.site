@@ -1,0 +1,233 @@
+---
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { guides } from "../../data/guides.js";
+
+const guide = guides.find((item) => item.slug === "30-day-listening-plan");
+
+const toc = [
+  { id: "before", label: "开始前：先定一个基线" },
+  { id: "week1", label: "第 1 周：把流程跑通" },
+  { id: "week2", label: "第 2 周：加入跟读" },
+  { id: "week3", label: "第 3 周：加入复述" },
+  { id: "week4", label: "第 4 周：混合与复测" },
+  { id: "daily", label: "每天 20–30 分钟模板" },
+  { id: "calendar", label: "一周节奏与 30 天日历" },
+  { id: "track", label: "怎么记录进度" },
+  { id: "after", label: "30 天之后" },
+];
+
+const faq = [
+  {
+    question: "30 天能提升多少？",
+    answer:
+      "不承诺具体分数或“30 天听懂母语者”。30 天能带来的更现实的变化是：流程变成习惯、能听出更多连读和弱读、复述更完整、知道自己下一步该练什么。",
+  },
+  {
+    question: "每天必须练 30 分钟吗？",
+    answer:
+      "20 分钟也可以，关键是完整走完“盲听—对照—跟读/复述—复盘”。如果今天只有 10 分钟，就做盲听 + 对照，不要用泛听代替整次练习。",
+  },
+  {
+    question: "可以只用一个材料吗？",
+    answer:
+      "可以。30 天里最好只设一个主材料，再留一个备份材料应对疲劳。频繁换材料会让你一直适应新口音和新话题，问题很难复现。",
+  },
+  {
+    question: "漏了一天怎么办？",
+    answer:
+      "直接继续，不要第二天补两集。把漏掉的那天当作休息日，下一周用复习日补一次复听即可。连续性比“补作业”更重要。",
+  },
+];
+
+const weekly = [
+  ["第 1 周", "3 集短材料", "盲听 + 逐句对照；建立错因记录", "能完整走完一次 20–30 分钟练习"],
+  ["第 2 周", "3 集同类型材料", "加入跟读；每集挑 5–8 句", "能跟上句重音和停顿"],
+  ["第 3 周", "2–3 集", "加入复述；录音对比", "能用自己的话复述 30–60 秒"],
+  ["第 4 周", "2 集 + 1 个考试 Section 或新口音", "混合训练 + 复测", "能指出自己的 1–2 个高频问题"],
+];
+
+const rhythm = [
+  ["周一", "新集：盲听 + 逐句对照", "20–30 分钟"],
+  ["周二", "同一集：跟读 + 语音点", "20 分钟"],
+  ["周三", "新集：盲听 + 逐句对照", "20–30 分钟"],
+  ["周四", "同一集：复述 + 复盘", "20 分钟"],
+  ["周五", "新集或考试 Section：完整流程", "20–30 分钟"],
+  ["周六", "复听本周的 1–2 集，只查旧问题", "15–20 分钟"],
+  ["周日", "休息，或轻松泛听 1 集", "可选"],
+];
+---
+
+<GuideLayout guide={guide} toc={toc} faq={faq}>
+  <p>
+    30 天计划不是“30 天速成”，而是一个能坚持的容器。它解决的是很多人精听最常见的问题：
+    今天听这集，明天换那档，流程每次都不一样，最后不知道自己在进步还是在原地打转。
+  </p>
+  <p>
+    下面这个计划每周练 5 天、复习 1–2 天，每天 20–30 分钟。你可以按自己的时间压缩，
+    但尽量不要跳过“盲听 → 对照 → 跟读/复述 → 复盘”这条主线。
+  </p>
+
+  <h2 id="before">开始前：先定一个基线</h2>
+  <p>在 Day 1 之前，先花 15 分钟做三件事：</p>
+  <ol>
+    <li>
+      <strong>选一个主材料：</strong>
+      目标雅思就选
+      <a href="https://learnen.leix.site/bbc-6min/" target="_blank" rel="noreferrer">BBC 6 Minute English</a>；
+      想练日常口语就选
+      <a href="https://learnen.leix.site/englishpod/" target="_blank" rel="noreferrer">EnglishPod 365</a>；
+      想适应澳音就选
+      <a href="https://learnen.leix.site/sbs-learn-english/" target="_blank" rel="noreferrer">SBS Learn English</a>；
+      四六级备考则用真题。
+    </li>
+    <li>
+      <strong>录一个基线：</strong>
+      找一段 1 分钟的音频，盲听一遍，然后用自己的话复述 60 秒并录音。
+      30 天后再录一次，对比流利度、信息完整度和卡顿位置。
+    </li>
+    <li>
+      <strong>建一个错因表：</strong>
+      只需要四列：日期、材料、没听出的词/语音点、下次目标。不要做复杂模板。
+    </li>
+  </ol>
+  <div class="callout">
+    <p><strong>只选一个主材料。</strong>30 天里频繁换 BBC、EnglishPod、SBS，会让你一直适应新口音和新话题，问题很难复现。</p>
+  </div>
+
+  <h2 id="week1">第 1 周：把流程跑通</h2>
+  <p>
+    第 1 周不追求难度，目标是让身体记住流程。选 3 集 3–6 分钟的材料，每集只做两件事：
+    盲听 1–2 遍、逐句对照。
+  </p>
+  <ul>
+    <li>Day 1–2：第一集，盲听 + 对照，标出生词、语音和注意力问题。</li>
+    <li>Day 3–4：第二集，重复同样流程；开始把问题分到“生词 / 语音 / 注意力”三类。</li>
+    <li>Day 5：第三集，完整走一遍；只记录，不急着解决所有问题。</li>
+    <li>Day 6–7：复听本周的 1–2 集，检查哪些地方已经能直接听出来。</li>
+  </ul>
+  <p>
+    如果不知道从哪集开始，可以用
+    <a href="https://learnen.leix.site/bbc-6min/2020-05-21-The-Soothing-Power-Of-Books" target="_blank" rel="noreferrer">The Soothing Power Of Books</a>
+    或
+    <a href="https://learnen.leix.site/englishpod/ep001-Difficult-Customer" target="_blank" rel="noreferrer">EnglishPod ep001 Difficult Customer</a>。
+  </p>
+
+  <h2 id="week2">第 2 周：加入跟读</h2>
+  <p>
+    第 2 周仍然用同类型的材料，但每集加 5–8 句跟读。跟读不是为了模仿口音，而是让耳朵和嘴巴对齐：
+    你以为的句子边界、重音和停顿，可能和音频不一样。
+  </p>
+  <ul>
+    <li>先看文本跟读 1–2 遍，再脱稿跟读 2–3 遍。</li>
+    <li>每集只挑 5–8 句，不要整篇跟读；优先选听不清或说不顺的句子。</li>
+    <li>把总是跟不上的短语单独拆出来练，直到能自然说出来。</li>
+    <li>Day 7 复听第 1 周的一集，检查连读和弱读是否更容易听出。</li>
+  </ul>
+
+  <h2 id="week3">第 3 周：加入复述</h2>
+  <p>
+    第 3 周开始做输出。每集关掉文本，用 30–60 秒复述：主旨、两三个细节、说话人的态度。
+    可以录音，再对照原文找遗漏。
+  </p>
+  <ul>
+    <li>先复述结构，再补细节；不要一开始就追求逐句复刻。</li>
+    <li>录音后只找 1–2 个问题：是没听懂、没记住，还是不会表达？</li>
+    <li>把复述里卡住的表达记下来，第二天用它们造句。</li>
+    <li>Day 7 对比 Day 1 的基线录音，看看卡顿和信息完整度有没有变化。</li>
+  </ul>
+
+  <h2 id="week4">第 4 周：混合与复测</h2>
+  <p>
+    最后一周不要开太多新内容。用 2 集熟悉材料 + 1 个考试 Section 或新口音做混合训练，
+    重点是复测和整理，而不是继续堆量。
+  </p>
+  <ul>
+    <li>Day 22–24：2 集熟悉材料，完整走流程；只解决最高频的 1–2 个问题。</li>
+    <li>Day 25–26：换一个考试 Section 或另一种口音，测试迁移能力。</li>
+    <li>Day 27–28：复听前 3 周错得最多的 2 集，不看文本。</li>
+    <li>Day 29–30：重录基线复述，整理错因表，写下一个 30 天的 1–2 个目标。</li>
+  </ul>
+
+  <h2 id="daily">每天 20–30 分钟模板</h2>
+  <table>
+    <thead>
+      <tr><th>时间</th><th>动作</th><th>目标</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0–3 分钟</td><td>盲听 1–2 遍</td><td>抓主旨、场景和人物关系</td></tr>
+      <tr><td>3–8 分钟</td><td>逐句听 + 对照</td><td>标出生词、语音和注意力问题</td></tr>
+      <tr><td>8–13 分钟</td><td>查词与语音点</td><td>只处理影响理解的词，记搭配和连读</td></tr>
+      <tr><td>13–18 分钟</td><td>跟读或复述</td><td>第 1–2 周跟读；第 3 周起复述</td></tr>
+      <tr><td>18–20 分钟</td><td>复盘</td><td>写 1 个下次要验证的目标</td></tr>
+    </tbody>
+  </table>
+  <p>
+    如果时间充裕，可以把跟读和复述都做；如果只有 20 分钟，至少保留盲听、对照和复盘。
+  </p>
+
+  <h2 id="calendar">一周节奏与 30 天日历</h2>
+  <p>下面是一周的基础节奏，可以按自己的作息调整；关键是练习和复习交替。</p>
+  <table>
+    <thead>
+      <tr><th>时间</th><th>任务</th><th>时长</th></tr>
+    </thead>
+    <tbody>
+      {rhythm.map(([day, task, time]) => (
+        <tr><td>{day}</td><td>{task}</td><td>{time}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p>四周的重点各自不同，不要把第 4 周又变成“重新开始”：</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>周次</th><th>材料</th><th>训练重点</th><th>周末检查</th></tr>
+      </thead>
+      <tbody>
+        {weekly.map(([week, material, focus, check]) => (
+          <tr><td>{week}</td><td>{material}</td><td>{focus}</td><td>{check}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-hint">左右滑动查看完整表格 →</p>
+
+  <h2 id="track">怎么记录进度</h2>
+  <p>
+    不要用“听了多少小时”当唯一指标。每次练习只填一行，积累一周后你会看到自己的错误模式：
+  </p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>日期</th><th>材料</th><th>没听出的词 / 语音点</th><th>复述完整度</th><th>下次目标</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Day 3</td><td>BBC / Books</td><td>linked /r/, “soothing” 弱读</td><td>能说主旨，细节漏 2 个</td><td>专门听连读</td></tr>
+        <tr><td>Day 8</td><td>EnglishPod / ep001</td><td>“I’m afraid” 的语调</td><td>能复述场景，表达不顺</td><td>跟读 5 句</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-hint">左右滑动查看完整表格 →</p>
+  <p>
+    30 天结束时，把这张表和 Day 1 的基线录音放在一起看。你会更清楚下一步该练什么，
+    而不是只得到一个“我坚持了 30 天”的感觉。
+  </p>
+
+  <h2 id="after">30 天之后</h2>
+  <p>
+    30 天不会让你“学完英语”，但应该能让你得到三样东西：一套能重复的流程、一份自己的错因表、
+    以及一个更现实的下一步目标。
+  </p>
+  <ul>
+    <li>如果流程已经稳定：换一种口音或更长的材料，开始下一个 30 天。</li>
+    <li>如果总是卡在词汇：把精听材料里的高频词做成搭配清单，而不是继续加集数。</li>
+    <li>如果总是跟不上语速：减少新材料，增加同一集的跟读和复听。</li>
+    <li>如果目标是考试：把真题加入每周节奏，精听负责定位问题，真题负责验证。</li>
+  </ul>
+  <p>
+    想先把流程看明白，可以回到
+    <a href="/guides/english-listening/">英语精听完全指南</a>；
+    想按材料选，可以看
+    <a href="/guides/english-podcasts-compared/">BBC、EnglishPod、SBS 对比</a>。
+  </p>
+</GuideLayout>
